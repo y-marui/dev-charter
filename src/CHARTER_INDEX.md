@@ -1,3 +1,7 @@
+---
+description: "dev-charter の各ドキュメントを、トピックとキーワードから引くための索引。憲章を参照するときに最初に読み、該当するファイルだけを特定して読む。配布ブランチ（full・lite）では、含まれるファイルの行だけに絞って自動生成される"
+---
+
 # Charter Index
 
 dev-charter の各ドキュメントへのインデックス。
@@ -30,6 +34,8 @@ dev-charter の各ドキュメントへのインデックス。
 | dev-charter の更新手順（subtree pull 後、full版）、Update-Checklist trailer | `UPDATE_CHECKLIST-full.md` |
 | dev-charter の更新手順（subtree pull 後、lite版）、Update-Checklist trailer | `UPDATE_CHECKLIST-lite.md` |
 | GitHub Actions、CI ジョブ設計、ステータスチェック、Branch Protection（full版） | `topics/CI_POLICY-full.md` |
+| CI の経路フィルタ（paths-filter）、docs のみの変更で高コストな job を走らせない設計（full版の分割ファイル） | `topics/CI_PATH_FILTERING.md` |
+| GitHub-hosted runner の課金、ランナー選定、self-hosted runner（full版の分割ファイル） | `topics/CI_RUNNER_BILLING.md` |
 | GitHub Actions、CI ジョブ設計、ステータスチェック、Branch Protection（lite版） | `topics/CI_POLICY-lite.md` |
 | GitHub リポジトリ設定、Ruleset、Dependabot、FUNDING.yml（full版） | `topics/GITHUB_SETTINGS-full.md` |
 | GitHub設定（lite版）、branch protection、Ruleset、direct push、PRの要否 | `topics/GITHUB_SETTINGS-lite.md` |
