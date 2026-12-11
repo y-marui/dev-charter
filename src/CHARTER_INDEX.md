@@ -25,6 +25,7 @@ dev-charter の各ドキュメントへのインデックス。
 | 言語選択（日本語・英語）、ドキュメントの正本、セクションヘッダ言語 | `LANGUAGE_POLICY.md` |
 | ライセンス選択（MIT・GPL・AGPL・CC）、著作権表記 | `LEGAL_POLICY.md` |
 | シークレット管理、git フック、pre-commit、pre-push、セキュリティ設定 | `SECURITY_POLICY.md` |
+| pre-commit 設定・検証スクリプトの導入手順、lite 版での代替、CI での pre-commit 実行（SECURITY_POLICY の分割ファイル） | `SECURITY_HOOK_SETUP.md` |
 | アプリの対応言語、ローカライズ方針 | `LOCALIZATION_POLICY.md` |
 | 収益化、App Store、GitHub Sponsors、Buy Me a Coffee | `MONETIZATION_POLICY.md` |
 | チーム構成、git ワークフロー、Conventional Commits、ブランチ戦略、epic ブランチ、Draft PR、main の安定性 | `PROJECT_LIFECYCLE.md` |

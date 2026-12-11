@@ -78,7 +78,7 @@ while IFS= read -r f; do
 done <<< "$include_files"
 
 # full にのみ、フックスクリプト一式とセキュリティ設定ファイルをそのまま含める
-# （SECURITY_POLICY.md の Setup Steps が docs/dev-charter/ 配下からこれらを
+# （SECURITY_HOOK_SETUP.md の Setup Steps が docs/dev-charter/ 配下からこれらを
 # 前提に取り込むため。lite には含めない — 同ドキュメントの notice 参照）
 if [ "$BRANCH" = "full" ]; then
   while IFS= read -r -d '' f; do

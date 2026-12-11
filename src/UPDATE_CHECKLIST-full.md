@@ -30,7 +30,7 @@ description: "git subtree pull で dev-charter（full 版）を更新した直�
 - .github/workflows/check-charter.yml      → 呼び出し側の .github/workflows/dev-charter-check.yml を同期し、permissions を含む呼び出し条件を確認
 - README.md / README-jp.md の Version Check (CI) → 記載例と呼び出し側ワークフローを同期（旧名 .github/workflows/check-charter.yml も確認）
 - SECURITY_POLICY.md                       → セキュリティフック・スキャン設定を確認
-- docs/dev-charter/scripts/*.sh（SECURITY_POLICY.md の Setup Steps に従って
+- docs/dev-charter/scripts/*.sh（SECURITY_HOOK_SETUP.md の Setup Steps に従って
   scripts/ へコピー済みの場合）→ 変更されたファイルを再コピーして同期する
   （`cp docs/dev-charter/scripts/<ファイル名>.sh scripts/`）
   新しいフックが追加された場合は、`check-hook-scripts` が `.pre-commit-config.yaml` の
@@ -82,7 +82,7 @@ Common areas affected by file:
 - Version Check (CI) in README.md / README-jp.md → synchronize the documented example with the caller workflow (also check the legacy .github/workflows/check-charter.yml name)
 - SECURITY_POLICY.md                        → review security hook and scan configuration
 - docs/dev-charter/scripts/*.sh (if copied into your own scripts/ per
-  SECURITY_POLICY.md Setup Steps) → re-copy the changed file(s) to keep your
+  SECURITY_HOOK_SETUP.md Setup Steps) → re-copy the changed file(s) to keep your
   scripts/ in sync (`cp docs/dev-charter/scripts/<file>.sh scripts/`)
   When a new hook is added, `check-hook-scripts` detects missing scripts referenced from
   `.pre-commit-config.yaml` and missing paired helpers (such as `new-branch.sh`)
