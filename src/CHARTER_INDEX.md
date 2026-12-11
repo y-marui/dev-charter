@@ -35,6 +35,8 @@ dev-charter の各ドキュメントへのインデックス。
 | dev-charter の初回導入手順（lite版） | `INSTALL_CHECKLIST-lite.md` |
 | dev-charter の更新手順（subtree pull 後、full版）、Update-Checklist trailer | `UPDATE_CHECKLIST-full.md` |
 | dev-charter の更新手順（subtree pull 後、lite版）、Update-Checklist trailer | `UPDATE_CHECKLIST-lite.md` |
+| dev-charter 更新時の例外ケース（テンプレートリポジトリでの手動更新、仕上げの commit の拒否、更新 PR のマージ方法、docs/dev-charter のみの更新 PR、full版。README の Update の分割ファイル） | `UPDATE_NOTES-full.md` |
+| dev-charter 更新時の例外ケース（テンプレートリポジトリでの手動更新、更新 PR のマージ方法、docs/dev-charter のみの更新 PR、lite版。README の Update の分割ファイル） | `UPDATE_NOTES-lite.md` |
 | GitHub Actions、CI ジョブ設計、ステータスチェック、Branch Protection（full版） | `topics/CI_POLICY-full.md` |
 | Ruleset の設定値、epic ブランチ用 Ruleset、Bypass Actor、必須ステータスチェック（full版の分割ファイル） | `topics/CI_BRANCH_PROTECTION-full.md` |
 | draft PR での job のスキップ、gate の扱い（full版の分割ファイル） | `topics/CI_DRAFT_PRS-full.md` |
