@@ -1,3 +1,7 @@
+---
+description: "dev-charter リポジトリ自体を編集する AI 向けのコンテキスト。参照順、リポジトリの概要と技術スタック、主要ディレクトリ、適用する憲章の原則、ドキュメント同期ルール、プロジェクト固有の規則（新規文書の登録、見出しの言語、ブランチ運用）、CI ワークフロー、セキュリティフック、AI ツールの担当、禁止事項を定める。このリポジトリで作業を始めるときに読む"
+---
+
 ## Reference Order
 
 AI はタスク開始時に以下の順で参照する：
@@ -33,6 +37,7 @@ dev-charter の本体。他プロジェクトが `git subtree` で取り込む�
 | パス | 役割 |
 |---|---|
 | `/` | dev-charter 自体の編集用 AI コンテキスト・導入手順（配布対象外） |
+| `docs/` | AI_CONTEXT.md から分割した詳細（ブランチ運用・MCP 連携）。配布対象外 |
 | `src/` | 採用先へ配布される憲章コンテンツ本体（`full`/`lite` ブランチの生成元） |
 | `src/topics/` | 技術・運用トピック別の詳細ガイドライン |
 | `src/scripts/` | 採用先に配布される pre-commit フックスクリプト（full のみ） |
@@ -73,31 +78,10 @@ dev-charter の本体。他プロジェクトが `git subtree` で取り込む�
   （[topics/TEMPLATE_README_GUIDELINES.md](src/topics/TEMPLATE_README_GUIDELINES.md) の
   「Relationship to dev-charter Dev-Env Topics」参照）
 - **dev-charter 全ドキュメントのセクションヘッダ**：日本語ドキュメントでも英語で記載する
-- **ブランチ運用は main + develop の2ブランチモデル**：通常の変更は `develop` 向け
-  PR として作成する。ある程度まとまったタイミングで `develop` → `main` の PR を
-  作成しマージする（main の更新頻度を抑え、採用先の `check-charter.yml` による
-  割り込みを減らすため。`full`/`lite` 等の配布ブランチは `main` への push（`branches:
-  [main]` 固定のトリガ。GitHub 上の「デフォルトブランチ」設定とは独立）で
-  `scripts/publish-branch.sh` が再生成し、採用先はそのブランチ自身の VERSION を
-  参照するため、develop 運用は採用先には一切見えない）。**作業ブランチが
-  （ツールの自動作成等で）`main` 起点で切られていた場合は、`develop` 向け PR を
-  開く前に `git rebase origin/develop` で乗せ替えること。** 乗せ替えないまま
-  PR を開くと、GitHub の three-dot diff は `main`/`develop` 間の共通祖先まで
-  遡って差分を計算するため、develop 側で既にマージ済みの過去コミット群が
-  無関係な差分として PR に混入する
-- **GitHub 上のデフォルトブランチは `develop`**（`main` ではない）。理由：GitHub は
-  Issue を閉じるキーワード（`Closes #N` 等）を、コミット・PR がデフォルトブランチへ
-  到達したときにしか自動クローズに反映しない。通常の変更は develop へ直接 PR
-  するため、develop をデフォルトにしないと日常的な PR で自動クローズが機能しない。
-  Ruleset（`main-protection`）は `main`・`develop` の両方を対象に含めており、
-  develop も直接 push 禁止・PR 必須で保護されている
-- **`check-not-on-default-branch.sh` フック**（`src/scripts/`）は `origin/HEAD` から
-  動的にデフォルトブランチを判定する（`main` 固定のブロックではない）。ただし
-  `refs/remotes/origin/HEAD` はリモート側の設定変更だけでは自動更新されない。
-  **今回の変更前から存在する既存の clone では、`git remote set-head origin -a`
-  を一度実行して `origin/HEAD` を `develop` に更新するまで、フックは旧デフォルト
-  （`main`）のまま判定し続け `develop` への直接コミットを許してしまう。**
-  変更後に新規 clone した場合は最初から `develop` を指すため対応不要
+- **ブランチ運用は main + develop の2ブランチモデル**：通常の変更は `develop` 向け PR として作る。
+  作業ブランチが `main` 起点だった場合は、PR を開く前に `git rebase origin/develop` で乗せ替える。
+  デフォルトブランチが `develop` である理由、`check-not-on-default-branch.sh` と既存 clone の
+  `git remote set-head origin -a` の注意など詳細は [docs/BRANCH_OPERATIONS.md](docs/BRANCH_OPERATIONS.md) を参照する
 - **`develop` という名前は2ブランチ恒久運用の統合ブランチ専用の予約語**。単発の
   作業ブランチには `work/`・`feat/` 等の既存プレフィックスを使う
 
@@ -133,24 +117,8 @@ pre-commit は、シークレット・ローカル絶対パス・VERSION 日付�
 
 ### Migration to Direct MCP Integration
 
-`AI_COLLABORATION_RULES.md` は人間が CLI を個別に叩いてハンドオフする運用を前提に
-書かれているが、CLI の対話待ち（stdin blocking）を避けるため、Claude Code から MCP
-経由で Codex・GitHub 操作を直結する方向に移行中（本文はまだ更新されていない）。
-
-- Codex: `codex mcp-server`（stdio）で MCP サーバ化できる
-- GitHub 操作: 公式ホスト型 GitHub MCP Server（`https://api.githubcopilot.com/mcp/`）を使う。
-  OAuth 動的クライアント登録に非対応のため、`gh auth token` の Bearer ヘッダーで認証する
-  （`gh auth login` でトークンが失効・再発行されたら MCP サーバーの再登録が必要）
-- GitHub Copilot CLI は「MCP サーバとして公開する」モードを持たない
-  （`mcp` サブコマンドは外部サーバに繋ぐクライアント管理のみ）。ヘッドレス CLI 呼び出し
-  （`copilot -p ... --allow-all-tools`）で運用する
-- GitHub Copilot coding agent（非同期・クラウド実行）は GitHub MCP Server の
-  `assign_copilot_to_issue` ツール、または `gh issue edit --add-assignee copilot-swe-agent`
-  で起動する。投げた後は非同期で PR が立つのを待つ形で、Codex MCP のような同期応答ではない
-- ローカル LLM（Ollama）は MCP 化不要。別 PC で動かし続け、`OLLAMA_HOST` をそのマシンに
-  向ける運用のままでよい
-- 「Codex による独立レビュー」「最終承認は人間」という原則は MCP 直結にしても維持できる
-  （Codex には生の差分を渡し、生のレビュー結果をユーザーに見せる運用にすればよい）
+Codex・GitHub 操作を MCP 経由で Claude Code に直結する移行の方針と各ツールの扱いは
+[docs/MCP_INTEGRATION.md](docs/MCP_INTEGRATION.md) を参照する（`AI_COLLABORATION_RULES.md` の本文は未更新）。
 
 ## Prohibited Actions
 

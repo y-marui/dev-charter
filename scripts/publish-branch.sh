@@ -78,7 +78,7 @@ while IFS= read -r f; do
 done <<< "$include_files"
 
 # full にのみ、フックスクリプト一式とセキュリティ設定ファイルをそのまま含める
-# （SECURITY_POLICY.md の Setup Steps が docs/dev-charter/ 配下からこれらを
+# （SECURITY_HOOK_SETUP.md の Setup Steps が docs/dev-charter/ 配下からこれらを
 # 前提に取り込むため。lite には含めない — 同ドキュメントの notice 参照）
 if [ "$BRANCH" = "full" ]; then
   while IFS= read -r -d '' f; do
@@ -121,7 +121,10 @@ done
 # CHARTER_INDEX.md をブランチ用に再生成（マスター版の行から include 対象のみ抽出）
 {
   echo "# Charter Index (${BRANCH})"
-  sed -n '2,/^## Index/p' src/CHARTER_INDEX.md | sed '$d'
+  # マスター版の先頭にある frontmatter と H1 は取り除く。配布先の CHARTER_INDEX.md の
+  # 1 行目は `# Charter Index (<branch>)` に保つ（install.sh・check-charter.yml・
+  # check-local-charter-version が 1 行目から配布ブランチを判定するため）
+  sed -n '/^# Charter Index/,/^## Index/p' src/CHARTER_INDEX.md | sed -e '1d' -e '$d'
   echo "## Index"
   echo
   echo "| トピック / キーワード | ファイル |"
