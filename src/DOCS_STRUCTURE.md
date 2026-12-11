@@ -1,3 +1,7 @@
+---
+description: "プロジェクトのドキュメント構成の規約。README・DEVELOPING・CONTRIBUTING などルート直下のファイルの責務の境界、docs/ 配下の共通ファイル（architecture・file-map・maintenance など）の書式、AI_CONTEXT.md の Reference Order を定める。AI が全探索せずに済む構成にするため、ドキュメントを新設・整理するときに読む"
+---
+
 # Docs Structure
 
 プロジェクトのドキュメント構成を定義する。

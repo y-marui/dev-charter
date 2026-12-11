@@ -1,3 +1,7 @@
+---
+description: "Windows 向けデスクトップアプリ・ツール（.NET、WinForms など）の開発環境の方針。バージョン方針、ツールチェーン、Lint（dotnet format）、プロジェクト構成、アプリシェルの既定、ビルドと単一ファイル publish、WiX による MSI インストーラとそのライセンス、リリース、テスト、依存方針、CI（Windows ランナー）を定める。C# の Windows アプリを開発するときに読む"
+---
+
 # C# Development Environment
 
 Windows 向けデスクトップアプリ・ツール（.NET、WinForms 等）共通の開発環境構成を定義する。

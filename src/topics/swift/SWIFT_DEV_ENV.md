@@ -1,3 +1,7 @@
+---
+description: "macOS・iOS 向け SwiftUI アプリ（クローズドプロジェクト前提）の開発環境の方針。バージョン方針、ツールチェーンと SwiftLint ルールの変更手順、App/ と Packages/Core/ によるプロジェクト構成、テスト、CI、Privacy Manifest、依存方針を定める。アプリケーション設計の方針は対象外。Swift アプリを開発するときに読む"
+---
+
 # Swift Development Environment
 
 macOS/iOS 向け SwiftUI アプリ（クローズドプロジェクト前提）共通の開発環境構成を定義する。

@@ -1,3 +1,7 @@
+---
+description: "GitHub Actions の CI 設計の規約（lite 版）。ワークフロー・job の命名、全 job を集約する gate job、経路フィルタ、同時実行の取り消し、draft PR の扱い、成果物の保持、Dependabot、lite 専用の Ruleset（Bypass Actor の必要性と既存採用先の移行を含む）と必須ステータスチェックを定める。CI を新設・変更するときに読む"
+---
+
 # CI Policy (lite)
 
 full と共通の内容（job 設計・concurrency・cost optimization 等）を含む。branch

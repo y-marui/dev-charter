@@ -1,3 +1,7 @@
+---
+description: "GitHub リポジトリ設定の確認ガイド（full 版）。Wiki・Projects、main の Ruleset、PR マージ設定（ヘッド自動削除・auto-merge）、Actions の権限と許可アクション、CODEOWNERS によるレビュー指定、Issue・PR の自動アサイン、Dependabot・Secret Scanning、Sponsors（FUNDING.yml）を、gh コマンドや設定ファイルつきで定める。リポジトリの新規作成時や設定の見直し時に読む"
+---
+
 # GitHub Repository Settings
 
 GitHub リポジトリ設定の確認ガイド。テンプレートからプロジェクトを作成したとき、または新規リポジトリをセットアップする際に使用する。

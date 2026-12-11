@@ -1,3 +1,7 @@
+---
+description: "git subtree pull で dev-charter の lite ブランチを更新した直後に、AI へ貼り付けて実行する更新手順（lite 版）。変更されたファイルだけを確認してプロジェクトに反映する Step 1 と、Update-Checklist trailer で実施済みの印を付ける Step 2 からなる。日本語（正本）と英語（参照）を併記する。lite 版を更新したときに読む"
+---
+
 # dev-charter Update Checklist (lite)
 
 > **このファイルは正本（日本語）と参照版（英語）を併記しています。**
