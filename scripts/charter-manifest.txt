@@ -43,6 +43,9 @@ INSTALL_CHECKLIST-lite.md
 UPDATE_CHECKLIST-lite.md
 topics/CI_POLICY-lite.md
 topics/GITHUB_SETTINGS-lite.md
+topics/CI_BRANCH_PROTECTION-lite.md
+topics/CI_DRAFT_PRS-lite.md
+topics/GITHUB_ALLOWED_ACTIONS-lite.md
 
 [tags]
 AI_COLLABORATION_RULES.md lite
@@ -50,6 +53,7 @@ AI_CONTEXT_HIERARCHY.md lite
 AI_TOOL_SETUP.md lite
 CODE_STYLE.md lite
 DOCS_STRUCTURE.md lite
+DOCS_FORMAT_SPEC.md lite
 INSTALL_CHECKLIST-full.md
 INSTALL_CHECKLIST-lite.md lite
 LANGUAGE_POLICY.md lite
@@ -67,19 +71,35 @@ topics/alfred/ALFRED_DEV_ENV.md
 topics/alfred/ALFRED_GALLERY.md
 topics/chrome-extension/CHROME_EXTENSION_DEV_ENV.md
 topics/csharp/CSHARP_DEV_ENV.md lite
+topics/csharp/CSHARP_PACKAGING.md lite
+topics/csharp/CSHARP_CI.md lite
 topics/CI_POLICY-full.md
+topics/CI_BRANCH_PROTECTION-full.md
+topics/CI_DRAFT_PRS-full.md
+topics/CI_DEPENDABOT.md lite
 topics/CI_PATH_FILTERING.md
 topics/CI_RUNNER_BILLING.md
 topics/CI_POLICY-lite.md lite
+topics/CI_BRANCH_PROTECTION-lite.md lite
+topics/CI_DRAFT_PRS-lite.md lite
 topics/GITHUB_CONTRIBUTING.md
 topics/GITHUB_ISSUE_PR_TEMPLATES.md lite
 topics/GITHUB_PROJECT_MANAGEMENT.md lite
 topics/GITHUB_SETTINGS-full.md
+topics/GITHUB_ALLOWED_ACTIONS-full.md
+topics/GITHUB_SPONSORS.md
 topics/GITHUB_SETTINGS-lite.md lite
+topics/GITHUB_ALLOWED_ACTIONS-lite.md lite
+topics/GITHUB_AUTO_ASSIGN.md lite
+topics/GITHUB_SECURITY_ANALYSIS.md lite
 topics/PROJECT_README_GUIDELINES.md
+topics/PROJECT_README_BADGES.md
 topics/python/PYTHON_CLI.md
 topics/python/PYTHON_DEV_ENV.md lite
 topics/SOFTWARE_DESIGN_PRINCIPLES.md
 topics/swift/SWIFT_DEV_ENV.md lite
+topics/swift/SWIFT_CI.md lite
 topics/swift/SWIFT_LOCALIZATION.md
+topics/swift/SWIFT_STRING_CATALOG.md
 topics/TEMPLATE_README_GUIDELINES.md
+topics/TEMPLATE_README_CHECKLIST.md

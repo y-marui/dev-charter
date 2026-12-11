@@ -25,8 +25,8 @@ description: "git subtree pull で dev-charter（full 版）を更新した直�
 - AI_TOOL_SETUP.md                         → AI コンテキストファイルを更新（AI_CONTEXT.md・各ツール設定ファイル）
 - topics/PROJECT_README_GUIDELINES.md      → プロジェクトの README を更新
 - topics/TEMPLATE_README_GUIDELINES.md     → README.md と README_TEMPLATE.md を更新（テンプレートリポジトリのみ）
-- topics/GITHUB_SETTINGS.md                → リポジトリ設定を適用（gh コマンドが使える場合はコマンドで、使えない場合は GitHub UI から）
-- topics/CI_POLICY.md（および CI_PATH_FILTERING.md・CI_RUNNER_BILLING.md）→ .github/workflows/ を確認・更新
+- topics/GITHUB_SETTINGS.md（および GITHUB_AUTO_ASSIGN.md・GITHUB_SECURITY_ANALYSIS.md・GITHUB_ALLOWED_ACTIONS.md・GITHUB_SPONSORS.md）→ リポジトリ設定を適用（gh コマンドが使える場合はコマンドで、使えない場合は GitHub UI から）
+- topics/CI_POLICY.md（および CI_PATH_FILTERING.md・CI_RUNNER_BILLING.md・CI_DEPENDABOT.md・CI_BRANCH_PROTECTION.md・CI_DRAFT_PRS.md）→ .github/workflows/ を確認・更新
 - .github/workflows/check-charter.yml      → 呼び出し側の .github/workflows/dev-charter-check.yml を同期し、permissions を含む呼び出し条件を確認
 - README.md / README-jp.md の Version Check (CI) → 記載例と呼び出し側ワークフローを同期（旧名 .github/workflows/check-charter.yml も確認）
 - SECURITY_POLICY.md                       → セキュリティフック・スキャン設定を確認
@@ -76,8 +76,8 @@ Common areas affected by file:
 - AI_TOOL_SETUP.md                          → update AI context files (AI_CONTEXT.md and agent config files)
 - topics/PROJECT_README_GUIDELINES.md       → update the project README
 - topics/TEMPLATE_README_GUIDELINES.md      → update README.md and README_TEMPLATE.md (template repos only)
-- topics/GITHUB_SETTINGS.md                 → apply repository settings (gh commands if available, otherwise GitHub UI)
-- topics/CI_POLICY.md (and CI_PATH_FILTERING.md, CI_RUNNER_BILLING.md) → review and update .github/workflows/
+- topics/GITHUB_SETTINGS.md (and GITHUB_AUTO_ASSIGN.md, GITHUB_SECURITY_ANALYSIS.md, GITHUB_ALLOWED_ACTIONS.md, GITHUB_SPONSORS.md) → apply repository settings (gh commands if available, otherwise GitHub UI)
+- topics/CI_POLICY.md (and CI_PATH_FILTERING.md, CI_RUNNER_BILLING.md, CI_DEPENDABOT.md, CI_BRANCH_PROTECTION.md, CI_DRAFT_PRS.md) → review and update .github/workflows/
 - .github/workflows/check-charter.yml       → synchronize the caller .github/workflows/dev-charter-check.yml and verify caller requirements, including permissions
 - Version Check (CI) in README.md / README-jp.md → synchronize the documented example with the caller workflow (also check the legacy .github/workflows/check-charter.yml name)
 - SECURITY_POLICY.md                        → review security hook and scan configuration

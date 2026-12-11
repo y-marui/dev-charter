@@ -75,7 +75,7 @@ Docker コンテナの中で macOS は動かないため、Mac にネイティ�
 - 複数のリポジトリが同時にビルドすると、1 台の Mac の負荷が上がり、各 job が遅くなる
   （課金は発生しない）。更新 PR を複数のアプリに一斉にマージするときに起きやすい
 - 課金ブロック中は Linux の job も起動しないため、self-hosted は課金ブロックの恒久対策にならない
-  （[Bypass Actor](CI_POLICY.md#bypass-actor-repository-admin) 参照）
+  （[Bypass Actor](CI_BRANCH_PROTECTION.md#bypass-actor-repository-admin) 参照）
 
 **self-hosted Linux runner（任意）：** private リポジトリの Linux job（`security`・`changes`・`lint`・
 `gate` 等）は、各 job が分単位に切り上げられるため、リポジトリと PR が増えると無料枠

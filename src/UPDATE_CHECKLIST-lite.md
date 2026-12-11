@@ -23,8 +23,8 @@ description: "git subtree pull で dev-charter の lite ブランチを更新し
 
 ファイル別の主な影響箇所：
 - AI_TOOL_SETUP.md                         → AI コンテキストファイルを更新（AI_CONTEXT.md・各ツール設定ファイル）
-- topics/GITHUB_SETTINGS.md                → リポジトリ設定を適用（gh コマンドが使える場合はコマンドで、使えない場合は GitHub UI から）
-- topics/CI_POLICY.md                      → .github/workflows/ を確認・更新
+- topics/GITHUB_SETTINGS.md（および GITHUB_AUTO_ASSIGN.md・GITHUB_SECURITY_ANALYSIS.md・GITHUB_ALLOWED_ACTIONS.md）→ リポジトリ設定を適用（gh コマンドが使える場合はコマンドで、使えない場合は GitHub UI から）
+- topics/CI_POLICY.md（および CI_DEPENDABOT.md・CI_BRANCH_PROTECTION.md・CI_DRAFT_PRS.md）→ .github/workflows/ を確認・更新
 - .github/workflows/check-charter.yml      → 呼び出し側の .github/workflows/dev-charter-check.yml を同期し、permissions を含む呼び出し条件を確認
 - SECURITY_POLICY.md                       → セキュリティフック・スキャン設定を確認
 - LEGAL_POLICY.md                          → ライセンスファイルを確認
@@ -66,8 +66,8 @@ Read each changed file and update the project to reflect the changes.
 
 Common areas affected by file:
 - AI_TOOL_SETUP.md                          → update AI context files (AI_CONTEXT.md and agent config files)
-- topics/GITHUB_SETTINGS.md                 → apply repository settings (gh commands if available, otherwise GitHub UI)
-- topics/CI_POLICY.md                       → review and update .github/workflows/
+- topics/GITHUB_SETTINGS.md (and GITHUB_AUTO_ASSIGN.md, GITHUB_SECURITY_ANALYSIS.md, GITHUB_ALLOWED_ACTIONS.md) → apply repository settings (gh commands if available, otherwise GitHub UI)
+- topics/CI_POLICY.md (and CI_DEPENDABOT.md, CI_BRANCH_PROTECTION.md, CI_DRAFT_PRS.md) → review and update .github/workflows/
 - .github/workflows/check-charter.yml       → synchronize the caller .github/workflows/dev-charter-check.yml and verify caller requirements, including permissions
 - SECURITY_POLICY.md                        → review security hook and scan configuration
 - LEGAL_POLICY.md                           → verify license files

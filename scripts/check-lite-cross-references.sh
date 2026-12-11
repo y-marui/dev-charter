@@ -73,7 +73,9 @@ while IFS= read -r f; do
     esac
 
     for tag in $(get_tags "$f"); do
-      if ! has_tag "$target" "$tag"; then
+      # <name>-<branch>.md variant は配布時に <name>.md へリネームされるため、
+      # リンク先が正規名（<name>.md）でも、同じタグの variant があれば有効とみなす
+      if ! has_tag "$target" "$tag" && ! has_tag "${target%.md}-${tag}.md" "$tag"; then
         echo "error: ${f} は '${tag}' に配布されるが、リンク先 ${target}（${href}）は '${tag}' に含まれない。"
         echo "  full ブランチを指す絶対URL（https://github.com/y-marui/dev-charter/blob/full/${target}）に変更するか、"
         echo "  ${target} を scripts/charter-manifest.txt で '${tag}' タグ付けしてください。"
