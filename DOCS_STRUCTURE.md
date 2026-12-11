@@ -1,3 +1,7 @@
+---
+description: "プロジェクトのドキュメント構成の規約。README・DEVELOPING・CONTRIBUTING などルート直下のファイルの責務の境界、docs/ 配下の共通ファイル（architecture・file-map・maintenance など）の書式、AI_CONTEXT.md の Reference Order を定める。AI が全探索せずに済む構成にするため、ドキュメントを新設・整理するときに読む"
+---
+
 # Docs Structure
 
 プロジェクトのドキュメント構成を定義する。
@@ -97,50 +101,7 @@ AI ツール設定ファイルの詳細な構成仕様（セクション定義�
 
 ### Format Specification
 
-各ファイルのフォーマットを統一することで、AI が全件探索せずに必要な情報に直接アクセスできる。
-
-#### docs/architecture.md
-
-```markdown
-# Architecture
-
-## Overview
-<!-- プロジェクト全体像を3行以内で記述 -->
-
-## Entry Points
-- `パス/ファイル` — 説明
-
-## Directory Structure
-| ディレクトリ | 役割 |
-|---|---|
-| `src/` | ... |
-
-## Key Dependencies
-| ライブラリ / モジュール | 用途 |
-|---|---|
-| `requests` | HTTP クライアント |
-```
-
-- Overview は3行以内
-- ファイルレベルの詳細は記載しない（`file-map.md` に委譲）
-- 主要な依存のみ列挙し、全依存を網羅しない
-
-#### docs/file-map.md
-
-```markdown
-# File Map
-
-_最終更新: YYYY-MM-DD_
-
-## [モジュール / 機能名]
-| ファイル | 役割 | 主な依存先 |
-|---|---|---|
-| `src/foo.py` | 説明 | `src/bar.py` |
-```
-
-- 全ファイルを網羅しなくてよい。AI が参照・編集したファイルを順次追記する
-- 未探索ファイルは記載しない（不正確な記述を避ける）
-- 更新のたびに `最終更新` 日付を更新する
+docs/ 配下の各ファイルの書式。本文は [DOCS_FORMAT_SPEC.md](DOCS_FORMAT_SPEC.md) に分離した。
 
 ### docs/maintenance.md
 
