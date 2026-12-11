@@ -1,3 +1,7 @@
+---
+description: "Swift・SwiftUI アプリでアプリ内の言語設定を実装するときの標準。AppLanguage 型と resolvedLocale、言語設定の保存、SwiftUI・拡張・SwiftUI 以外の文字列への反映、設定画面、コード内の文字列、String Catalog のキーの命名と補間キー・改名の扱い、テストと検証を定める。言語の方針そのものは LOCALIZATION_POLICY が定める。Swift アプリを多言語対応するときに読む"
+---
+
 # Swift Localization
 
 Swift / SwiftUI アプリで、アプリ内の言語設定を実装するときの標準を定義する。

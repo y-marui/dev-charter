@@ -1,3 +1,7 @@
+---
+description: "GitHub リポジトリ設定の確認ガイド（lite 版）。main への直接 push を許可する個人開発〜小規模プロジェクト向けに、直接 push と PR の使い分け、Ruleset、PR マージ設定、Actions の権限と許可アクション、Issue・PR の自動アサイン、Dependabot・Secret Scanning を gh コマンドつきで定める。Sponsors や CODEOWNERS など OSS 運用の項目は含まない。リポジトリ設定を整えるときに読む"
+---
+
 # GitHub Repository Settings (lite)
 
 個人開発〜小規模で、`main` への直接pushを許可するプロジェクト向けの GitHub リポジトリ設定ガイド。Sponsors・CODEOWNERSなど、外部コントリビューターの受け入れやOSS運用を前提とした項目は full 版の [GITHUB_SETTINGS.md（full）](https://github.com/y-marui/dev-charter/blob/full/topics/GITHUB_SETTINGS.md)を参照する。

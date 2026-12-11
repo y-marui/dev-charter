@@ -1,3 +1,7 @@
+---
+description: "収益化の方針。課金収益への期待は最小限とし、独自の課金システムは原則禁止とする。プラットフォーム別の方式（App Store は無料試用後のサブスクリプションか買い切り、その他は Buy Me a Coffee）、FUNDING.yml、Buy Me a Coffee の実装、収益化計画の記録先（MONETIZATION.md）を定める。収益化を検討・実装するときに読む"
+---
+
 # Monetization Policy
 
 ## Basic Policy
