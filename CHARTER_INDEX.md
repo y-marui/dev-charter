@@ -16,8 +16,8 @@ dev-charter の各ドキュメントへのインデックス。
 | AI コンテキストの優先順位（タスク > プロジェクト > 憲章 > グローバル） | `AI_CONTEXT_HIERARCHY.md` |
 | CLAUDE.md・AGENTS.md・AI_CONTEXT.md の構成方法 | `AI_TOOL_SETUP.md` |
 | コードコメントの書き方、スタイルガイド | `CODE_STYLE.md` |
-| docs/ 配下の各ファイル（architecture.md・file-map.md・maintenance.md）の書式（DOCS_STRUCTURE の分割ファイル） | `DOCS_FORMAT_SPEC.md` |
-| docs/ 構成、file-map.md、architecture.md、AI_CONTEXT.md 参照順、CONTRIBUTING.md | `DOCS_STRUCTURE.md` |
+| docs/ 配下の各ファイル（architecture.md・maintenance.md）の書式（DOCS_STRUCTURE の分割ファイル） | `DOCS_FORMAT_SPEC.md` |
+| docs/ 構成、architecture.md、AI_CONTEXT.md 参照順、CONTRIBUTING.md | `DOCS_STRUCTURE.md` |
 | dev-charter の初回導入手順（lite版） | `INSTALL_CHECKLIST.md` |
 | 言語選択（日本語・英語）、ドキュメントの正本、セクションヘッダ言語 | `LANGUAGE_POLICY.md` |
 | ライセンス選択（MIT・GPL・AGPL・CC）、著作権表記 | `LEGAL_POLICY.md` |
