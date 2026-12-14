@@ -23,7 +23,7 @@ dev-charter の各ドキュメントへのインデックス。
 | ライセンス選択（MIT・GPL・AGPL・CC）、著作権表記 | `LEGAL_POLICY.md` |
 | 変更設計の原則、YAGNI、DRY、既存パターンの踏襲、TODO管理 | `PRINCIPLES.md` |
 | チーム構成、git ワークフロー、Conventional Commits、ブランチ戦略、epic ブランチ、Draft PR、main の安定性 | `PROJECT_LIFECYCLE.md` |
-| pre-commit 設定・検証スクリプトの導入手順、lite 版での代替、CI での pre-commit 実行（SECURITY_POLICY の分割ファイル） | `SECURITY_HOOK_SETUP.md` |
+| pre-commit 設定・検証スクリプトの導入手順、lite 版での代替と同梱の 2 本のフック（デフォルトブランチへの直接コミット防止・Conventional Commits 検証）、CI での pre-commit 実行（SECURITY_POLICY の分割ファイル） | `SECURITY_HOOK_SETUP.md` |
 | シークレット管理、git フック、pre-commit、pre-push、セキュリティ設定 | `SECURITY_POLICY.md` |
 | dev-charter の更新手順（subtree pull 後、lite版）、Update-Checklist trailer | `UPDATE_CHECKLIST.md` |
 | dev-charter 更新時の例外ケース（テンプレートリポジトリでの手動更新、更新 PR のマージ方法、docs/dev-charter のみの更新 PR、lite版。README の Update の分割ファイル） | `UPDATE_NOTES.md` |

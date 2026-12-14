@@ -13,6 +13,10 @@ monetization policy, and so on) is not included. See
 [CHARTER_INDEX.md](CHARTER_INDEX.md) for what's included. If you need that
 content, consider the `full` branch instead.
 
+lite ships only two hooks (`docs/dev-charter/scripts/`): blocking direct commits
+to the default branch and the Conventional Commits check, generated from the
+same files as `full`. Setup: [SECURITY_HOOK_SETUP.md](SECURITY_HOOK_SETUP.md).
+
 ## Install (git subtree)
 
 ```
