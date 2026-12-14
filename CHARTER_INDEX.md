@@ -25,7 +25,7 @@ dev-charter の各ドキュメントへのインデックス。
 | 収益化、App Store、GitHub Sponsors、Buy Me a Coffee | `MONETIZATION_POLICY.md` |
 | 変更設計の原則、YAGNI、DRY、既存パターンの踏襲、TODO管理 | `PRINCIPLES.md` |
 | チーム構成、git ワークフロー、Conventional Commits、ブランチ戦略、epic ブランチ、Draft PR、main の安定性 | `PROJECT_LIFECYCLE.md` |
-| pre-commit 設定・検証スクリプトの導入手順、lite 版での代替、CI での pre-commit 実行（SECURITY_POLICY の分割ファイル） | `SECURITY_HOOK_SETUP.md` |
+| pre-commit 設定・検証スクリプトの導入手順、lite 版での代替と同梱の 2 本のフック（デフォルトブランチへの直接コミット防止・Conventional Commits 検証）、CI での pre-commit 実行（SECURITY_POLICY の分割ファイル） | `SECURITY_HOOK_SETUP.md` |
 | シークレット管理、git フック、pre-commit、pre-push、セキュリティ設定 | `SECURITY_POLICY.md` |
 | UI デザイン、カラーパレット、ダークモード、アイコン（SF Symbols・Material Symbols） | `UI_GUIDELINES.md` |
 | dev-charter の更新手順（subtree pull 後、full版）、Update-Checklist trailer | `UPDATE_CHECKLIST.md` |
