@@ -1,5 +1,5 @@
 ---
-description: "プロジェクトのドキュメント構成の規約。README・DEVELOPING・CONTRIBUTING などルート直下のファイルの責務の境界、docs/ 配下の共通ファイル（architecture・file-map・maintenance など）の書式、AI_CONTEXT.md の Reference Order を定める。AI が全探索せずに済む構成にするため、ドキュメントを新設・整理するときに読む"
+description: "プロジェクトのドキュメント構成の規約。README・DEVELOPING・CONTRIBUTING などルート直下のファイルの責務の境界、docs/ 配下の共通ファイル（architecture・maintenance など）の書式、AI_CONTEXT.md の Reference Order を定める。AI が全探索せずに済む構成にするため、ドキュメントを新設・整理するときに読む"
 ---
 
 # Docs Structure
@@ -32,7 +32,6 @@ project-root/
 │   └── copilot-instructions.md      # AI_CONTEXT.md 参照 + Copilot 固有設定
 └── docs/
     ├── architecture.md              # モジュール・コンポーネント構造
-    ├── file-map.md                  # ファイルレベルの依存関係（AI が追記）
     ├── specification.md             # 機能仕様・データフロー
     ├── ui-design.md                 # UI 設計（UI がない場合は「該当なし」）
     └── maintenance.md               # docs/ メンテナンス用プロンプト集
@@ -92,12 +91,23 @@ AI ツール設定ファイルの詳細な構成仕様（セクション定義�
 | ファイル | 内容 |
 |---|---|
 | `docs/architecture.md` | モジュール・コンポーネント間の依存関係、エントリーポイント |
-| `docs/file-map.md` | ファイルレベルの依存関係（AI が作業のたびに追記していく運用） |
 | `docs/specification.md` | 機能仕様・動作定義・データフロー |
 | `docs/ui-design.md` | UI 設計・コンポーネント仕様（UI がない場合は「該当なし」と記載） |
 | `docs/maintenance.md` | docs/ メンテナンス用プロンプト集（ローカル LLM 向け） |
 
-`docs/file-map.md` は AI が初回探索後に追記していく運用とし、初期状態は最小限でよい。
+### File-Level Dependencies
+
+ファイルレベルの依存関係を、手で書く一覧（旧 `docs/file-map.md`）として残さない。
+AI が作業のたびに追記する運用は更新が追いつかず、存在しないファイルを指したり、実在するファイルを
+載せ損ねたりして、AI を誤って導く地図になるため、廃止した。
+
+- 依存関係は、必要なときにコードから直接調べる。
+  言語サーバー（LSP）の find-references・definition が使えるなら、それを優先し、
+  使えない言語やシェルスクリプト等は grep・組み込みの検索で足りる
+- 構造の概要が要る場合は、`docs/architecture.md` にモジュール単位の粗い粒度で書く。
+  ファイル単位の一覧にしない
+- 既存プロジェクトに `docs/file-map.md` が残っている場合は、削除し、`AI_CONTEXT.md` の
+  Reference Order と `docs/maintenance.md` のプロンプトからの参照も外す
 
 ### Format Specification
 
@@ -111,7 +121,6 @@ docs/ 配下の各ファイルの書式。本文は [DOCS_FORMAT_SPEC.md](DOCS_F
 含める内容：
 
 - `docs/architecture.md` を更新するプロンプト（フォーマット仕様をインラインで埋め込む）
-- `docs/file-map.md` を更新するプロンプト（同上）
 
 プロンプトは以下の構造にする：
 
@@ -154,7 +163,6 @@ AI はタスク開始時に以下の順で参照する:
 必要に応じて以下を参照する（順不同）:
 - CONTRIBUTING.md（PR・Issue ルール）
 - docs/architecture.md（モジュール・コンポーネント構造）
-- docs/file-map.md（ファイルレベルの依存関係 ※情報が足りない・古い場合は適宜探索し、追記・更新する）
 - docs/specification.md（機能仕様・データフロー）
 - docs/ui-design.md（UI 設計・コンポーネント仕様）
 ```
