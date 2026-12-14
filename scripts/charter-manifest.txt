@@ -5,8 +5,9 @@
 #   列挙したものだけを除外する。
 # - full 以外の各ブランチ（lite・将来追加されるもの）は、そのブランチ名がタグと
 #   して付いているファイルだけを含む（include 方式）。
-# - src/scripts/ 配下のフックスクリプトは full にのみ自動的に含まれる（このファ
-#   イルでの分類対象外）。
+# - src/scripts/ 配下のフックスクリプトは full に全部自動的に含まれる。full 以外
+#   へ配るスクリプトだけを [scripts] セクションにタグ付きで登録する（lite は
+#   ここに登録した最小限のスクリプトだけを持つ。登録の無いスクリプトは配らない）。
 #
 # 新しい配布ブランチ（例: python）を追加する場合：
 #   1. 対象ファイルの行にタグを追記する
@@ -47,6 +48,22 @@ topics/GITHUB_SETTINGS-lite.md
 topics/CI_BRANCH_PROTECTION-lite.md
 topics/CI_DRAFT_PRS-lite.md
 topics/GITHUB_ALLOWED_ACTIONS-lite.md
+
+# full 以外の配布ブランチへ配る src/scripts/ 配下のスクリプト。
+# format: <src/scripts/ からの相対パス><空白区切りのタグ>
+# full は src/scripts/ 全体を既定で含むため、ここへ登録しても full の内容は変わらない。
+# 配布先でのパスは <ブランチ>/scripts/<ファイル名>（full と同じ配置）で、同じ src/ の
+# ファイルから生成されるため full と内容が食い違うことはない。
+# 登録の基準: 採用先が自前でスクリプトを持たずに使えるべき最小限のフックだけ。
+# check-not-on-default-branch.* は案内するエラーメッセージで new-branch.* を
+# 参照するため、必ず対で登録する（check-hook-scripts.sh の PAIRS と同じ対応）。
+[scripts]
+check-not-on-default-branch.sh lite
+check-not-on-default-branch.ps1 lite
+new-branch.sh lite
+new-branch.ps1 lite
+check-conventional-commit.sh lite
+check-conventional-commit.ps1 lite
 
 [tags]
 AI_COLLABORATION_RULES.md lite
