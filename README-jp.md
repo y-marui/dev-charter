@@ -29,7 +29,8 @@ dev-charter は 2 種類のブランチとして配布されます：
 - **lite**：ドキュメントのみのリポジトリ（設定ファイル集、ノートアーカイブ等）
   向けに、プロジェクト種別を問わず普遍的に価値がある部分（AI コンテキストの
   整備、GitHub Issues/Projects でのタスク管理、シークレット管理等）だけに
-  絞ったもの
+  絞ったもの。フックスクリプトは、デフォルトブランチへの直接コミット防止と
+  Conventional Commits 検証の 2 本だけを同梱する（ほかのフックは full のみ）
 
 収録ファイルの分類は [scripts/charter-manifest.txt](scripts/charter-manifest.txt) を参照。
 `git subtree` を使った手動導入・更新手順など各バリアントの詳細は

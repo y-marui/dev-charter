@@ -12,6 +12,14 @@ Python 開発環境・UI デザイン・
 [CHARTER_INDEX.md](CHARTER_INDEX.md) を参照。それらが必要な場合は `full`
 ブランチを検討すること。
 
+フックスクリプトは、`docs/dev-charter/scripts/` に次の 2 本だけを同梱する。
+デフォルトブランチへの直接コミットを防ぐ `check-not-on-default-branch`（案内先の
+`new-branch` を含む）と、コミットメッセージの Conventional Commits 形式を検証する
+`check-conventional-commit` である。`full` と同じファイルから生成するため、採用先が
+自前のコピーを持つ必要はない。ほかのフックは `full` のみで配布する。
+`.pre-commit-config.yaml` への追加方法は
+[SECURITY_HOOK_SETUP.md](SECURITY_HOOK_SETUP.md) を参照。
+
 ## Install (git subtree)
 
 ```

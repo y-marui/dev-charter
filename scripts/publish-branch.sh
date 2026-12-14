@@ -36,7 +36,7 @@ mode_of() {
   env -u GIT_INDEX_FILE git ls-files -s "$1" 2>/dev/null | awk '{print $1}'
 }
 
-full_exclude=$(awk '/^\[full-exclude\]/{f=1;next} /^\[tags\]/{f=0} f' "$MANIFEST" | trim | sort -u)
+full_exclude=$(awk '/^\[full-exclude\]/{f=1;next} /^\[/{f=0} f' "$MANIFEST" | trim | sort -u)
 
 if [ "$BRANCH" = "full" ]; then
   include_files=$(awk '/^\[tags\]/{f=1;next} f' "$MANIFEST" | trim | awk '{print $1}' | sort -u)
@@ -79,7 +79,7 @@ done <<< "$include_files"
 
 # full にのみ、フックスクリプト一式とセキュリティ設定ファイルをそのまま含める
 # （SECURITY_HOOK_SETUP.md の Setup Steps が docs/dev-charter/ 配下からこれらを
-# 前提に取り込むため。lite には含めない — 同ドキュメントの notice 参照）
+# 前提に取り込むため。lite には [scripts] 登録分の最小限だけを別途含める — 下記参照）
 if [ "$BRANCH" = "full" ]; then
   while IFS= read -r -d '' f; do
     rel="${f#src/}"
@@ -106,6 +106,21 @@ if [ "$BRANCH" = "full" ]; then
     mode=$(mode_of .pre-commit-config.yaml)
     git update-index --add --cacheinfo "${mode:-100644}","$blob",.pre-commit-config.yaml
   fi
+fi
+
+# full 以外の配布ブランチには、マニフェストの [scripts] でそのブランチのタグが
+# 付いたスクリプトだけを、full と同じ配置（scripts/<ファイル名>）で含める。
+# full と同じ src/scripts/ のファイルから生成するため、内容は full と一致する
+# （採用先が自前のコピーを持たずに済み、drift しない）。
+if [ "$BRANCH" != "full" ]; then
+  branch_scripts=$(awk '/^\[scripts\]/{f=1;next} /^\[/{f=0} f' "$MANIFEST" | trim \
+    | awk -v b="$BRANCH" '{for(i=2;i<=NF;i++) if ($i==b) {print $1; next}}' | sort -u)
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    blob=$(git hash-object -w "src/scripts/${f}")
+    mode=$(mode_of "src/scripts/${f}")
+    git update-index --add --cacheinfo "${mode:-100644},${blob},scripts/${f}"
+  done <<< "$branch_scripts"
 fi
 
 # ブランチ専用 README（あれば README.md / README-jp.md にリネームして同梱）

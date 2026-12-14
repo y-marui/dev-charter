@@ -40,7 +40,7 @@ dev-charter の本体。他プロジェクトが `git subtree` で取り込む�
 | `docs/` | AI_CONTEXT.md から分割した詳細（ブランチ運用・MCP 連携）。配布対象外 |
 | `src/` | 採用先へ配布される憲章コンテンツ本体（`full`/`lite` ブランチの生成元） |
 | `src/topics/` | 技術・運用トピック別の詳細ガイドライン |
-| `src/scripts/` | 採用先に配布される pre-commit フックスクリプト（full のみ） |
+| `src/scripts/` | 採用先に配布される pre-commit フックスクリプト（full は全部、lite は `charter-manifest.txt` の `[scripts]` に登録した 2 本のフックだけ） |
 | `scripts/` | dev-charter 自身のインストーラ・ブランチ生成・バージョン検証スクリプト |
 | `.github/workflows/` | CI・VERSION 更新・ブランチ生成・採用先向け更新ワークフロー |
 

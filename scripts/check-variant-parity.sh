@@ -29,7 +29,7 @@ trim() {
 }
 
 TAG_LINES=$(awk '/^\[tags\]/{f=1;next} f' "$MANIFEST" | trim)
-full_exclude=$(awk '/^\[full-exclude\]/{f=1;next} /^\[tags\]/{f=0} f' "$MANIFEST" | trim | sort -u)
+full_exclude=$(awk '/^\[full-exclude\]/{f=1;next} /^\[/{f=0} f' "$MANIFEST" | trim | sort -u)
 exceptions=$(awk '/^\[variant-exceptions\]/{f=1;next} /^\[/{f=0} f' "$MANIFEST" | trim | sort -u)
 known_branches=$( { echo "$TAG_LINES" | awk '{for(i=2;i<=NF;i++) print $i}'; echo full; } | sort -u)
 
