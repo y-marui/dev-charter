@@ -1,5 +1,5 @@
 ---
-description: "採用先へ pre-commit 設定とセキュリティ検証スクリプトを導入する手順。lite 版での代替手順、新規導入のコマンド、既存設定への統合、CI での pre-commit 実行例（SKIP: powershell-lint）を定める。pre-commit フックを採用先に導入・更新するときに読む"
+description: "採用先へ pre-commit 設定とセキュリティ検証スクリプトを導入する手順。lite 版での代替手順（lite が同梱する 2 本のフックの導入を含む）、新規導入のコマンド、既存設定への統合、CI での pre-commit 実行例（SKIP: powershell-lint）を定める。pre-commit フックを採用先に導入・更新するときに読む"
 read_when: "採用先に .pre-commit-config.yaml・.gitleaks.toml・検証スクリプトを導入するとき、または CI で pre-commit を実行するとき"
 ---
 
@@ -11,14 +11,45 @@ read_when: "採用先に .pre-commit-config.yaml・.gitleaks.toml・検証スク
 ## Setup Steps
 
 > **lite 版を導入している場合**：以下の手順が取り込む `.gitleaks.toml` /
-> `scripts/*.sh` / `.pre-commit-config.yaml` は `lite` ブランチには含まれない
+> `.pre-commit-config.yaml` と、`scripts/*.sh` の大半は `lite` ブランチには含まれない
 > （`scripts/publish-branch.sh` は full ブランチにのみこれらを同梱する）。
-> Layer 2 の自動化（pre-commit フックによるチーム強制）が必要な場合は `full`
+> Layer 2 の自動化（pre-commit フックによるチーム強制）の全体が必要な場合は `full`
 > 版を導入すること。lite のみを導入している場合は、本セクションの
 > 手順は実行できないため、Layer 1 の個人フックと「Manual Compliance Policy」
 > 節の手動遵守で代替する。
 >
-> **lite のまま一部のフックだけ使いたい場合**：必要なスクリプトだけを `full`
+> **lite が配る 2 本のフック**：lite は次の 2 本のフックだけを `docs/dev-charter/scripts/`
+> に同梱する（`full` と同じ `src/scripts/` のファイルから生成されるため、内容は常に
+> `full` と一致する）。採用先がコピーを持つ必要はなく、`git subtree pull` で追従できる。
+>
+> | フック | 目的 | ファイル |
+> |---|---|---|
+> | `check-not-on-default-branch` | デフォルトブランチへの直接コミットを防ぐ | `check-not-on-default-branch.sh`（`.ps1`）、案内先の `new-branch.sh`（`.ps1`） |
+> | `check-conventional-commit` | コミットメッセージの Conventional Commits 形式を検証する | `check-conventional-commit.sh`（`.ps1`） |
+>
+> 採用先の `.pre-commit-config.yaml` に次を追加する（`.pre-commit-config.yaml` が無ければ新規作成する）：
+>
+> ~~~yaml
+> repos:
+>   - repo: local
+>     hooks:
+>       - id: check-not-on-default-branch
+>         name: Block commits on the default branch
+>         language: script
+>         entry: docs/dev-charter/scripts/check-not-on-default-branch.sh
+>         pass_filenames: false
+>         always_run: true
+>       - id: check-conventional-commit
+>         name: Check conventional commit message
+>         language: script
+>         entry: docs/dev-charter/scripts/check-conventional-commit.sh
+>         stages: [commit-msg]
+> ~~~
+>
+> `check-conventional-commit` は commit-msg ステージのため、`pre-commit install --hook-type commit-msg`
+> も要る（`core.hooksPath` を使う場合の扱いは、下の手順 4 のコメントと同じ）。
+>
+> **lite のまま、上記以外のフックも使いたい場合**：必要なスクリプトだけを `full`
 > ブランチから取得して `scripts/` に置き、自分の `.pre-commit-config.yaml` に
 > フックを追加する。取得元は `git subtree` 導入時に追加済みの `dev-charter` リモート
 > である。
@@ -32,7 +63,9 @@ read_when: "採用先に .pre-commit-config.yaml・.gitleaks.toml・検証スク
 > コピーしたスクリプトは `git subtree pull`（`lite`）では更新されない。dev-charter
 > を更新するたびに、`git diff --no-index <(git show dev-charter/full:scripts/<name>.sh)
 > scripts/<name>.sh` などで `full` の最新と比べ、差分があれば取り込む。採用先で意図的に
-> 変更した箇所は、スクリプト内のコメントに理由を残す。
+> 変更した箇所は、スクリプト内のコメントに理由を残す。lite が同梱する 2 本については、
+> 自前のコピーを置かず、`docs/dev-charter/scripts/` の同梱版を参照する（コピーを残すと、
+> この比較の手間が増えるうえ、drift の元になる）。
 
 新規リポジトリに本憲章を適用し、`.pre-commit-config.yaml` がまだ存在しない場合：
 
