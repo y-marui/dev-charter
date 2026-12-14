@@ -21,8 +21,8 @@ dev-charter の各ドキュメントへのインデックス。
 | AI の作業前チェック、エラー対処、AI 役割分担、複数 AI 連携、ローカル LLM、Ollama | `AI_COLLABORATION_RULES.md` |
 | AI コンテキストの優先順位（タスク > プロジェクト > 憲章 > グローバル） | `AI_CONTEXT_HIERARCHY.md` |
 | CLAUDE.md・AGENTS.md・AI_CONTEXT.md の構成方法 | `AI_TOOL_SETUP.md` |
-| docs/ 構成、file-map.md、architecture.md、AI_CONTEXT.md 参照順、CONTRIBUTING.md | `DOCS_STRUCTURE.md` |
-| docs/ 配下の各ファイル（architecture.md・file-map.md・maintenance.md）の書式（DOCS_STRUCTURE の分割ファイル） | `DOCS_FORMAT_SPEC.md` |
+| docs/ 構成、architecture.md、AI_CONTEXT.md 参照順、CONTRIBUTING.md | `DOCS_STRUCTURE.md` |
+| docs/ 配下の各ファイル（architecture.md・maintenance.md）の書式（DOCS_STRUCTURE の分割ファイル） | `DOCS_FORMAT_SPEC.md` |
 | 言語選択（日本語・英語）、ドキュメントの正本、セクションヘッダ言語 | `LANGUAGE_POLICY.md` |
 | ライセンス選択（MIT・GPL・AGPL・CC）、著作権表記 | `LEGAL_POLICY.md` |
 | シークレット管理、git フック、pre-commit、pre-push、セキュリティ設定 | `SECURITY_POLICY.md` |
