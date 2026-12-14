@@ -29,7 +29,9 @@ dev-charter is distributed as two branches:
 - **lite**: for documentation-only repositories (dotfiles collections, note
   archives, etc.), only the parts that are universally valuable regardless of
   project type (AI context maintenance, task management via GitHub
-  Issues/Projects, secrets management, etc.)
+  Issues/Projects, secrets management, etc.), plus two hook scripts
+  (blocking direct commits to the default branch, and the Conventional
+  Commits check). All other hooks are `full`-only
 
 See [scripts/charter-manifest.txt](scripts/charter-manifest.txt) for how
 files are classified. For manual `git subtree` install/update steps and
