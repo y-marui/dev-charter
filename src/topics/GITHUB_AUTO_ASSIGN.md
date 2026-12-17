@@ -41,19 +41,21 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/github-script@v9
+        env:
+          ASSIGNEE: ${{ vars.AUTO_ASSIGN_USER || github.repository_owner }}
         with:
           script: |
             await github.rest.issues.addAssignees({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
-              assignees: ['${{ vars.AUTO_ASSIGN_USER || github.repository_owner }}'],
+              assignees: [process.env.ASSIGNEE],
             })
 ```
 
 アサイン先はリポジトリ変数 `AUTO_ASSIGN_USER` があればその値、なければ `github.repository_owner`。
 組織所有のリポジトリでは `repository_owner` が組織名になるため、Variables に `AUTO_ASSIGN_USER` を設定する。
-レビュー依頼は CODEOWNERS が担当する。
+レビュー依頼は CODEOWNERS が担当する（Free プランの private リポジトリでは CODEOWNERS による自動レビュー依頼が効かないため、必要なら手動で依頼する）。
 
 この workflow は PR のコードをチェックアウトしないため `pull_request_target` でも安全。
 チェックアウトするステップを足す場合は、この前提が崩れるため再検討すること。

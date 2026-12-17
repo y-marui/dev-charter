@@ -49,7 +49,7 @@ dev-charter の各ドキュメントへのインデックス。
 | Sponsors、FUNDING.yml、テンプレートとプロジェクトでの ON/OFF（full版の分割ファイル） | `topics/GITHUB_SPONSORS.md` |
 | GitHub設定（lite版）、branch protection、Ruleset、direct push、PRの要否 | `topics/GITHUB_SETTINGS-lite.md` |
 | Actions の許可範囲、許可する action と reusable workflow の一覧（lite版の分割ファイル） | `topics/GITHUB_ALLOWED_ACTIONS-lite.md` |
-| Issue/PR の自動アサイン、AUTO_ASSIGN_USER、PR レビュー依頼（GITHUB_SETTINGS の分割ファイル、full・lite 共通） | `topics/GITHUB_AUTO_ASSIGN.md` |
+| Issue/PR の自動アサイン、AUTO_ASSIGN_USER（GITHUB_SETTINGS の分割ファイル、full・lite 共通） | `topics/GITHUB_AUTO_ASSIGN.md` |
 | Dependabot alerts、security updates、Secret scanning、Push protection、Private vulnerability reporting（GITHUB_SETTINGS の分割ファイル、full・lite 共通） | `topics/GITHUB_SECURITY_ANALYSIS.md` |
 | TODO・バックログ・ロードマップ管理、Issues、Sub-issues、Milestones、Projects (v2) | `topics/GITHUB_PROJECT_MANAGEMENT.md` |
 | OSS コントリビューション、Issue テンプレート、PR テンプレート、準 CLA、SECURITY.md | `topics/GITHUB_CONTRIBUTING.md` |
@@ -70,4 +70,4 @@ dev-charter の各ドキュメントへのインデックス。
 | C# 開発環境、.NET SDK、dotnet format、WinForms、net8.0-windows、単一ファイル publish、WiX（MSI）、Windows ランナー、WINDOWS_RUNNER、CI | `topics/csharp/CSHARP_DEV_ENV.md` |
 | C# の自己完結 publish、WiX（MSI）インストーラ、WiX ライセンス、リリース（CSHARP_DEV_ENV の分割ファイル） | `topics/csharp/CSHARP_PACKAGING.md` |
 | C# の CI、Windows ランナー、setup-dotnet、global.json（CSHARP_DEV_ENV の分割ファイル） | `topics/csharp/CSHARP_CI.md` |
-| 設計哲学、依存最小化、スモールツール、ローカルファースト、オフライン、UI、バックアップ・エクスポートのファイル名 | `topics/SOFTWARE_DESIGN_PRINCIPLES.md` |
+| 設計哲学、依存最小化、スモールツール、ローカルファースト、オフライン、バックアップ・エクスポートのファイル名 | `topics/SOFTWARE_DESIGN_PRINCIPLES.md` |
