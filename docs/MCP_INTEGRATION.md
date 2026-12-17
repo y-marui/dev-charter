@@ -11,10 +11,6 @@ read_when: "Codex・GitHub・Copilot・Ollama を Claude Code から呼び出す
 書かれているが、CLI の対話待ち（stdin blocking）を避けるため、Claude Code から MCP
 経由で Codex・GitHub 操作を直結する方向に移行中（本文はまだ更新されていない）。
 
-`AI_COLLABORATION_RULES.md` は人間が CLI を個別に叩いてハンドオフする運用を前提に
-書かれているが、CLI の対話待ち（stdin blocking）を避けるため、Claude Code から MCP
-経由で Codex・GitHub 操作を直結する方向に移行中（本文はまだ更新されていない）。
-
 - Codex: `codex mcp-server`（stdio）で MCP サーバ化できる
 - GitHub 操作: 公式ホスト型 GitHub MCP Server（`https://api.githubcopilot.com/mcp/`）を使う。
   OAuth 動的クライアント登録に非対応のため、`gh auth token` の Bearer ヘッダーで認証する

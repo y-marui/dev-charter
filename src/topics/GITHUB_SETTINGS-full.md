@@ -78,8 +78,6 @@ PR マージ後にリモートブランチを自動削除する。マージ済�
 gh api -X PATCH repos/{owner}/{repo} -f delete_branch_on_merge=true
 ```
 
-> 誤って削除した場合は、マージ直後に限り GitHub の "Restore branch" ボタンから復元できる。
-
 > **注意:** Classic branch protection（Settings → Branches）が残っている場合は削除すること。Classic BP はデフォルトでブランチ削除を禁止するため、自動削除が機能しない。Ruleset への移行手順は上記「[Branch Protection (Ruleset)](#branch-protection-ruleset)」セクションを参照。
 
 ### Allow Auto-merge
@@ -92,7 +90,6 @@ PR がすべてのステータスチェックを通過したとき自動マー�
 gh api -X PATCH repos/{owner}/{repo} -F allow_auto_merge=true
 ```
 
-> この設定を ON にしても各 PR が自動でマージされるわけではない。PR ごとに "Enable auto-merge" を選択した場合のみ自動マージが走る。
 
 > **注意:** Private リポジトリのうち、個人アカウントの通常の private リポジトリより
 > 制限が強い環境（例：private Organization が所有する private リポジトリの fork）
@@ -106,20 +103,6 @@ gh api -X PATCH repos/{owner}/{repo} -F allow_auto_merge=true
 ## Actions: Workflow permissions
 
 **確認場所:** GitHub リポジトリ → Settings → Actions → General → Workflow permissions
-
-### Workflow Permissions
-
-**設定値:** `Read repository contents and packages permissions`（デフォルト）のまま使う。
-
-リポジトリレベルの権限は Read only のままにしておき、書き込みが必要なワークフローでは workflow ファイル内で `permissions` を個別に指定する。
-
-```yaml
-# 例: update-version.yml でコミット・プッシュする場合
-permissions:
-  contents: write
-```
-
-個別指定はリポジトリのデフォルト設定より優先されるため、グローバルを変更する必要はない。
 
 ### Allow GitHub Actions to create and approve pull requests
 

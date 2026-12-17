@@ -16,9 +16,9 @@ dev-charter の各ドキュメントへのインデックス。
 
 | トピック / キーワード | ファイル |
 |---|---|
-| 変更設計の原則、YAGNI、DRY、既存パターンの踏襲、TODO管理 | `PRINCIPLES.md` |
+| 変更設計の原則、重複の抽象化は3回目から、TODO管理 | `PRINCIPLES.md` |
 | コードコメントの書き方、スタイルガイド | `CODE_STYLE.md` |
-| AI の作業前チェック、エラー対処、AI 役割分担、複数 AI 連携、ローカル LLM、Ollama | `AI_COLLABORATION_RULES.md` |
+| 採用先での docs/dev-charter/ 直接編集の禁止、AI 役割分担、複数 AI 連携、ローカル LLM、Ollama | `AI_COLLABORATION_RULES.md` |
 | AI コンテキストの優先順位（タスク > プロジェクト > 憲章 > グローバル） | `AI_CONTEXT_HIERARCHY.md` |
 | CLAUDE.md・AGENTS.md・AI_CONTEXT.md の構成方法 | `AI_TOOL_SETUP.md` |
 | docs/ 構成、architecture.md、AI_CONTEXT.md 参照順、CONTRIBUTING.md | `DOCS_STRUCTURE.md` |

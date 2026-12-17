@@ -47,7 +47,7 @@ dev-charter の本体。他プロジェクトが `git subtree` で取り込む�
 ## Applied Charter Principles
 
 - コンテキストが競合する場合は `AI_CONTEXT_HIERARCHY.md` の優先順位に従う
-- 変更範囲を必要最小限にし、YAGNI・既存パターン優先など `PRINCIPLES.md` の設計原則に従う
+- 重複の抽象化は3回目から、TODO は issue へ、など `PRINCIPLES.md` の設計原則に従う
 - シークレット管理と検証は `SECURITY_POLICY.md` に従う
 
 ## Document Sync Rule
@@ -96,7 +96,7 @@ dev-charter の本体。他プロジェクトが `git subtree` で取り込む�
 | `.github/workflows/publish-charter-branches.yml` | `main` への push（`src/**` 変更時）で `full`/`lite` 等の配布ブランチを `scripts/publish-branch.sh` で再生成する |
 | `.github/workflows/check-charter.yml` | 採用先プロジェクトから呼び出す再利用可能ワークフロー（dev-charter 本体の CI ではない） |
 
-`ci.yml` の `Build` ジョブが Branch Protection の必須ステータスチェックとして機能する。
+`ci.yml` の `CI` ジョブ（gate）が Branch Protection の必須ステータスチェックとして機能する。
 
 ## Security Hooks
 
