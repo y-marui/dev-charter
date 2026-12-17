@@ -96,7 +96,7 @@ jobs:
     uses: y-marui/dev-charter/.github/workflows/check-charter.yml@main
     with:
       branch: lite
-      # Set the repository variable LINUX_RUNNER only in PRIVATE repositories (see CI_POLICY Runner Billing).
+      # Set the repository variable LINUX_RUNNER only in PRIVATE repositories (see CI_POLICY Self-hosted Runners).
       runner: ${{ vars.LINUX_RUNNER && !github.event.pull_request.head.repo.fork && vars.LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: write

@@ -82,7 +82,7 @@ wixtoolset の GitHub 組織へスポンサーすることが条件で、v7 以�
 
 タグ `vX.Y.Z` の push で、Windows ランナーが MSI をビルドし、GitHub Releases に添付する。
 `GITHUB_TOKEN`（`contents: write`）だけを使い、OIDC・署名鍵は使わない。このため、private リポジトリでは
-`WINDOWS_RUNNER`（self-hosted）で動かしてよい（[Runner Billing](https://github.com/y-marui/dev-charter/blob/full/topics/CI_POLICY.md#runner-billing)
+`WINDOWS_RUNNER`（self-hosted）で動かしてよい（[Self-hosted Runners](https://github.com/y-marui/dev-charter/blob/full/topics/CI_SELF_HOSTED_RUNNERS.md)
 の、OIDC を使う release job だけ hosted に残す規則に抵触しない）。MSI の署名は対象外
 （利用者の PC で SmartScreen の警告が出る。必要になったら別途検討する）。
 

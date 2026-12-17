@@ -1,14 +1,8 @@
 ---
-description: "GitHub Actions の CI 設計の規約（full 版）。ワークフロー・job の命名、全 job を集約する gate job の書き方、同時実行の取り消し、draft PR の扱い、成果物の保持、Dependabot、main・epic ブランチの Ruleset と必須ステータスチェックを定める。経路フィルタとランナー課金は分離ファイルを参照する。CI を新設・変更するときや Ruleset を設定するときに読む"
+description: "GitHub Actions の CI 設計の規約（full 版）。ワークフロー・job の命名、全 job を集約する gate job の書き方、同時実行の取り消し、draft PR の扱い、Dependabot、main ブランチの Ruleset と必須ステータスチェックを定める。self-hosted runner の条件は分離ファイルを参照する。CI を新設・変更するときや Ruleset を設定するときに読む"
 ---
 
 # CI Policy
-
-> **TODO（暫定メモ、2026-08-19）:** `swift-closed-template` の `ci.yml` の `on:` に
-> `develop` ブランチへの参照が残っているが、`develop` ブランチ運用は既にやめており
-> （現存せず、`DEVELOPING.md` 等にも記載なし）、設定だけが取り残されている。
-> `swift-closed-template` とそこから派生した各 swift-* リポジトリの `ci.yml` から
-> 削除する。この CI ポリシー更新とは別作業として扱う。
 
 ## Naming Convention
 
@@ -28,9 +22,6 @@ description: "GitHub Actions の CI 設計の規約（full 版）。ワークフ
 | `test` | `Test` / `Test (pytest)` など | ユニットテスト・インテグレーションテスト |
 | `build`（任意） | `Build` | ビルド成果物の生成、またはインストール可能性の検証 |
 | `gate` | ワークフロー自身の `name`（例：`CI`、`Dev Charter`） | 全 job の集約ゲート（後述）。必ず存在する |
-
-Swift/Xcode のように高額ランナー（macOS）を使うスタックでは、`test` と `build` を 1 つの job
-（`Build & Test`）にまとめてよい（[Runner Billing](#runner-billing) 参照）。
 
 `gate` は全 job の集約点として必ず最後に配置し、その `name` はワークフロー自身の `name`
 （トップレベルの `name:`）と同じ文字列にする。Branch Protection（Ruleset）の必須ステータス
@@ -64,14 +55,10 @@ Swift/Xcode のように高額ランナー（macOS）を使うスタックでは
 
 ### `gate` Is a Gate, Not Just a `needs` Aggregation
 
-> **注意（過去の誤り）:** 以前このドキュメントは、集約 job（当時は `build` という名前
-> だった）について「いずれかの job が失敗すると skip され、マージ不可になる」と説明して
-> いたが、これは誤り。GitHub の Ruleset / Branch Protection の `required_status_checks` は、
-> 必須チェックが **`skipped` で完了した場合はブロックしない**（`failure` の場合のみ
-> ブロックする）。集約 job が `needs: [security, lint, test]` のみで暗黙の `if: success()`
-> に依存していると、依存 job が失敗したときに集約 job 自体は `skipped` として完了し、
-> Ruleset 上は「必須チェックを満たした」と扱われて **失敗したままマージできてしまう**。
-> 2026-08 に実際の運用で発覚した。
+GitHub の Ruleset / Branch Protection の `required_status_checks` は、必須チェックが
+**`skipped` で完了した場合はブロックしない**（`failure` の場合のみブロックする）。集約 job が
+`needs: [security, lint, test]` のみで暗黙の `if: success()` に依存していると、依存 job が失敗した
+ときに集約 job 自体が `skipped` になり、**失敗したままマージできてしまう**。
 
 正しい実装は、`gate` を **常に実行するゲート job**（`if: always()`）にし、`needs.*.result`
 を明示的に検査して `failure`/`cancelled` があれば自身を `failure` として終了させる。
@@ -81,7 +68,7 @@ gate:
   name: CI   # ワークフロー自身の name: と同じ値にする
   needs: [security, lint, test]   # build 等があれば追加
   if: always()
-  runs-on: ubuntu-latest   # ゲートは判定のみなので常に最安ランナーでよい
+  runs-on: ubuntu-latest   # ゲートは判定のみなので軽いランナーでよい
   steps:
     - name: Verify required jobs succeeded
       run: |
@@ -94,15 +81,13 @@ gate:
 ```
 
 ビルド成果物の生成やインストール可能性の検証など、実体のあるビルド作業がある場合は、
-それを `build` job に書き、`gate` の `needs` に追加する。`gate` 自体は判定専用に保ち、
-`build`・`lint`・`test` と同じ高コストなランナー（`macos-latest` 等）で起動させない
-（[Cost Optimization](#cost-optimization-path-filtering) 参照）。
+それを `build` job に書き、`gate` の `needs` に追加する。`gate` 自体は判定専用に保ち、実処理の job とは別に軽いランナーで動かす。
 
 ```yaml
 build:
   name: Build
   needs: [security, lint, test]
-  runs-on: macos-latest
+  runs-on: ubuntu-latest
   steps:
     - uses: actions/checkout@v7
     - run: pip install -e .
@@ -129,19 +114,14 @@ gate:
 名前はワークフローの `name` のまま変わらない。**`*-template` リポジトリには適用しない**
 （[Job Design](#job-design)参照）。
 
-### Cost Optimization (Path Filtering)
+### Self-hosted Runners
 
-ドキュメントのみの変更で高コストな job を走らせない経路フィルタの設計。本文は [CI_PATH_FILTERING.md](CI_PATH_FILTERING.md) に分離した。
-
-### Runner Billing
-
-private リポジトリでの GitHub-hosted runner の課金とランナー選定の指針。本文は [CI_RUNNER_BILLING.md](CI_RUNNER_BILLING.md) に分離した。
+private リポジトリで self-hosted runner を使う場合の条件。本文は [CI_SELF_HOSTED_RUNNERS.md](CI_SELF_HOSTED_RUNNERS.md) に分離した。
 
 ### Concurrency (Cancel Superseded Runs)
 
 同じブランチ/PRに素早く連続でpushすると、古いrunが完走するまで新しいrunと並行して
-走り続け、Actions分・実時間を無駄に消費する（`macos-latest`・`windows-latest`は
-`ubuntu-latest`より分あたりのコストが高いため特に影響が大きい）。ワークフローの
+走り続け、runnerと実時間を無駄に占有する。ワークフローの
 トップレベルに以下を追加し、同一ワークフロー・同一refで新しいrunが始まったら
 古いrunを自動キャンセルする：
 
@@ -158,13 +138,6 @@ concurrency:
 ### Draft PRs
 
 draft PR での job のスキップと gate の扱い。本文は [CI_DRAFT_PRS.md](CI_DRAFT_PRS.md) に分離した。
-
-### Artifact Retention
-
-| 対象 | 保持期間（目安） |
-|---|---|
-| PR | 短期（例：7日） |
-| main | 長期（例：30日） |
 
 ## Dependabot
 

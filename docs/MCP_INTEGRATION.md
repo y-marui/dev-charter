@@ -1,15 +1,13 @@
 ---
-description: "AI_COLLABORATION_RULES.md の CLI ハンドオフ運用から、Claude Code と MCP の直結へ移行する方針。Codex の MCP サーバ化、GitHub MCP Server の認証、Copilot CLI・coding agent・Ollama の扱いを記す。AI ツールの連携方法を変更・確認するときに読む"
+description: "Claude Code から Codex・GitHub・Copilot・Ollama を呼び出す方法。Codex の MCP サーバ化、GitHub MCP Server の認証、Copilot CLI・coding agent・Ollama の扱いを記す。AI ツールの連携方法を変更・確認するときに読む"
 read_when: "Codex・GitHub・Copilot・Ollama を Claude Code から呼び出す方法を確認・変更するとき"
 ---
 
-# Migration to Direct MCP Integration
+# MCP Integration
 
 > [AI_CONTEXT.md](../AI_CONTEXT.md) の「AI Tool Assignments」から分割した詳細。
 
-`AI_COLLABORATION_RULES.md` は人間が CLI を個別に叩いてハンドオフする運用を前提に
-書かれているが、CLI の対話待ち（stdin blocking）を避けるため、Claude Code から MCP
-経由で Codex・GitHub 操作を直結する方向に移行中（本文はまだ更新されていない）。
+Claude Code から MCP 経由で Codex・GitHub 操作を呼び出す。
 
 - Codex: `codex mcp-server`（stdio）で MCP サーバ化できる
 - GitHub 操作: 公式ホスト型 GitHub MCP Server（`https://api.githubcopilot.com/mcp/`）を使う。

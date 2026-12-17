@@ -16,13 +16,9 @@ read_when: "プロジェクトの README にバッジを追加・更新すると
 | MIT | `[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)` |
 | All Rights Reserved | `[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)` |
 | AGPL v3 | `[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)` |
-| GPL v3 | `[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)` |
-| LGPL v3 | `[![License: LGPL v3](https://img.shields.io/badge/License-LGPL_v3-blue.svg)](LICENSE)` |
-| CC BY 4.0 | `[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)` |
-| CC BY-SA 4.0 | `[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE)` |
-| CC BY-ND 4.0 | `[![License: CC BY-ND 4.0](https://img.shields.io/badge/License-CC%20BY--ND%204.0-lightgrey.svg)](LICENSE)` |
-| CC BY-NC-SA 4.0 | `[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE)` |
-| CC BY-NC-ND 4.0 | `[![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](LICENSE)` |
+
+上記以外（GPL・LGPL・CC 各種）も同じ形式で、`https://img.shields.io/badge/License-<名称>-<色>.svg` に置き換える
+（ハイフンは `--`、空白は `%20` とエスケープする）。
 
 ライセンスバッジのリンク先は常にリポジトリルートの `LICENSE` ファイル。テンプレートと異なるライセンスを選択した場合はバッジも変更すること。
 
@@ -53,6 +49,6 @@ dev-charter バッジの後に、GitHub Sponsors と Buy Me a Coffee のバッ�
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-donate-yellow.svg)](https://www.buymeacoffee.com/[BMC_USERNAME])
 ```
 
-`[USERNAME]` を GitHub ユーザー名、`[BMC_USERNAME]` を Buy Me a Coffee のユーザー名に置き換える（`~/.identity/accounts.yaml` 参照）。
+`[USERNAME]` を GitHub ユーザー名、`[BMC_USERNAME]` を Buy Me a Coffee のユーザー名に置き換える。
 
 ---

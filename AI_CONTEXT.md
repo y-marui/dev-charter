@@ -1,5 +1,5 @@
 ---
-description: "dev-charter リポジトリ自体を編集する AI 向けのコンテキスト。参照順、リポジトリの概要と技術スタック、主要ディレクトリ、適用する憲章の原則、ドキュメント同期ルール、プロジェクト固有の規則（新規文書の登録、見出しの言語、ブランチ運用）、CI ワークフロー、セキュリティフック、AI ツールの担当、禁止事項を定める。このリポジトリで作業を始めるときに読む"
+description: "dev-charter リポジトリ自体を編集する AI 向けのコンテキスト。参照順、リポジトリの概要、適用する憲章の原則、ドキュメント同期ルール、プロジェクト固有の規則（新規文書の登録、見出しの言語、ブランチ運用）、CI とフックの検証、AI ツールの担当、禁止事項を定める。このリポジトリで作業を始めるときに読む"
 ---
 
 ## Reference Order
@@ -24,25 +24,7 @@ dev-charter の本体。他プロジェクトが `git subtree` で取り込む�
 リポジトリルート直下の `AI_CONTEXT.md`・`CLAUDE.md`・`AGENTS.md`・
 `SECURITY.md`・`README.md`/`README-jp.md` は dev-charter 自体の編集専用で、配布対象には含まれない。
 
-### Technology Stack
-
-- Markdown：憲章・ガイドライン・チェックリスト
-- Bash：インストール・バージョン検証スクリプト（CI・pre-commit の実行基盤）
-- PowerShell：上記スクリプトの `.ps1` 版（`src/scripts/*.ps1`）。ローカル Windows 環境向けの並行実装で、CI では未使用（#57 参照）
-- GitHub Actions / pre-commit：CI・セキュリティ・文書品質の検証
-- アプリケーション用のランタイム・フレームワーク：なし
-
-### Main Directories
-
-| パス | 役割 |
-|---|---|
-| `/` | dev-charter 自体の編集用 AI コンテキスト・導入手順（配布対象外） |
-| `docs/` | AI_CONTEXT.md から分割した詳細（ブランチ運用・MCP 連携）。配布対象外 |
-| `src/` | 採用先へ配布される憲章コンテンツ本体（`full`/`lite` ブランチの生成元） |
-| `src/topics/` | 技術・運用トピック別の詳細ガイドライン |
-| `src/scripts/` | 採用先に配布される pre-commit フックスクリプト（full は全部、lite は `charter-manifest.txt` の `[scripts]` に登録した 2 本のフックだけ） |
-| `scripts/` | dev-charter 自身のインストーラ・ブランチ生成・バージョン検証スクリプト |
-| `.github/workflows/` | CI・VERSION 更新・ブランチ生成・採用先向け更新ワークフロー |
+`src/scripts/*.ps1` は同名の `.sh` の Windows 向け並行実装で、CI では使わない（#57 参照）。
 
 ## Applied Charter Principles
 
@@ -78,36 +60,27 @@ dev-charter の本体。他プロジェクトが `git subtree` で取り込む�
   （[topics/TEMPLATE_README_GUIDELINES.md](src/topics/TEMPLATE_README_GUIDELINES.md) の
   「Relationship to dev-charter Dev-Env Topics」参照）
 - **dev-charter 全ドキュメントのセクションヘッダ**：日本語ドキュメントでも英語で記載する
-- **ブランチ運用は main + develop の2ブランチモデル**：通常の変更は `develop` 向け PR として作る。
-  作業ブランチが `main` 起点だった場合は、PR を開く前に `git rebase origin/develop` で乗せ替える。
-  デフォルトブランチが `develop` である理由、`check-not-on-default-branch.sh` と既存 clone の
-  `git remote set-head origin -a` の注意など詳細は [docs/BRANCH_OPERATIONS.md](docs/BRANCH_OPERATIONS.md) を参照する
+- **ブランチ運用は main + develop の2ブランチモデル**：通常の変更は `develop` 向け PR として作り、
+  まとまったら `develop` → `main` の PR を作る（`main` の更新頻度を抑え、採用先の
+  `check-charter.yml` による割り込みを減らすため。`full`/`lite` は `main` への push で再生成され、
+  採用先は各ブランチの VERSION を見るので、develop 運用は採用先には見えない）
+  - 作業ブランチが `main` 起点だった場合は、PR を開く前に `git rebase origin/develop` で乗せ替える。
+    乗せ替えないと、develop でマージ済みのコミットが無関係な差分として PR に混入する
+  - GitHub のデフォルトブランチは `develop`。Issue の自動クローズ（`Closes #N`）は、デフォルト
+    ブランチへ到達したときにしか効かないため。Ruleset（`main-protection`）は `main`・`develop`
+    の両方を直接 push 禁止・PR 必須で保護する
+  - `check-not-on-default-branch.sh` は `origin/HEAD` からデフォルトブランチを判定する。
+    `origin/HEAD` はリモート設定の変更だけでは更新されないため、デフォルトブランチ変更前の
+    clone では `git remote set-head origin -a` を一度実行する
 - **`develop` という名前は2ブランチ恒久運用の統合ブランチ専用の予約語**。単発の
   作業ブランチには `work/`・`feat/` 等の既存プレフィックスを使う
 
-## CI Workflows
+## CI and Hooks
 
-このリポジトリには以下の GitHub Actions ワークフローが存在する：
-
-| ファイル | 目的 |
-|---|---|
-| `.github/workflows/ci.yml` | PR・main/develop push に対して `pre-commit run --all-files` を実行し、`check-version-date` 等のフックを強制する |
-| `.github/workflows/update-version.yml` | 非フォーク PR で `VERSION` が古い場合に自動更新コミットを行う（cloud/agent 対応） |
-| `.github/workflows/publish-charter-branches.yml` | `main` への push（`src/**` 変更時）で `full`/`lite` 等の配布ブランチを `scripts/publish-branch.sh` で再生成する |
-| `.github/workflows/check-charter.yml` | 採用先プロジェクトから呼び出す再利用可能ワークフロー（dev-charter 本体の CI ではない） |
-
-`ci.yml` の `CI` ジョブ（gate）が Branch Protection の必須ステータスチェックとして機能する。
-
-## Security Hooks
-
-`core.hooksPath` が設定済みかどうかで手順が異なる：
-
-- **設定済み**（グローバルフックが pre-commit を呼ぶ）：`pre-commit install` 不要。`pre-commit run --all-files` で動作確認
-- **未設定**：`pre-commit install` 後に `pre-commit run --all-files` で動作確認
-
-pre-commit は、シークレット・ローカル絶対パス・VERSION 日付・ローカル dev-charter バージョン（sibling `../dev-charter` との比較）・Markdown の H2〜H6 の見出し言語・シェルスクリプトを機械的に検証する。日英文書の意味的一致など判断を要する項目は、AI または人間がレビューする。
-
-確認コマンド：`git config core.hooksPath`
+- `ci.yml` の `CI` ジョブ（gate）が Branch Protection の必須ステータスチェック。
+  `check-charter.yml` は採用先から呼び出す再利用可能ワークフローで、dev-charter 本体の CI ではない
+- コミット前に `pre-commit run --all-files` で動作確認する（`core.hooksPath` が未設定なら先に
+  `pre-commit install`）。日英文書の意味的一致など判断を要する項目は AI または人間がレビューする
 
 ## AI Tool Assignments
 
@@ -115,14 +88,13 @@ pre-commit は、シークレット・ローカル絶対パス・VERSION 日付�
 - **標準担当の正本**：`AI_COLLABORATION_RULES.md` の「AI Tool Responsibilities」と「Rules for Multi-AI Usage」
 - **このリポジトリ固有の上書き**：なし
 
-### Migration to Direct MCP Integration
+### MCP Integration
 
-Codex・GitHub 操作を MCP 経由で Claude Code に直結する移行の方針と各ツールの扱いは
-[docs/MCP_INTEGRATION.md](docs/MCP_INTEGRATION.md) を参照する（`AI_COLLABORATION_RULES.md` の本文は未更新）。
+Codex・GitHub・Copilot・Ollama を Claude Code から呼び出す方法は
+[docs/MCP_INTEGRATION.md](docs/MCP_INTEGRATION.md) を参照する。
 
 ## Prohibited Actions
 
-- シークレット・認証情報のコミット
 - 未完成・曖昧な原則のコミット（issue で管理する）
 - プロジェクト固有のルールを憲章に追加すること
 - ソースコード・ビルド成果物・ログのコミット

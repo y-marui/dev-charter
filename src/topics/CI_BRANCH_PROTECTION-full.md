@@ -1,5 +1,5 @@
 ---
-description: "CI Policy（full 版）の Branch Protection (Ruleset) 節を分離したファイル。main の Ruleset の設定値、epic ブランチ用 Ruleset、Bypass Actor（リポジトリ管理者）、必須ステータスチェックの設定を定める。Ruleset を新設・変更するときに読む"
+description: "CI Policy（full 版）の Branch Protection (Ruleset) 節を分離したファイル。main の Ruleset の設定値、Bypass Actor（リポジトリ管理者）、必須ステータスチェックの設定を定める。Ruleset を新設・変更するときに読む"
 read_when: "採用先に GitHub の Ruleset と必須ステータスチェックを設定・変更するとき"
 ---
 
@@ -70,28 +70,7 @@ Dependabot PR）になると再利用ワークフローが一度も呼ばれず�
 そのまま自身の失敗として伝播するため、Ruleset 上のブロック効果は維持される。
 
 それ以外の失敗条件（リモート `VERSION` の取得失敗・ローカル `VERSION` の欠落・push や
-PR 作成時のエラー・GitHub Actions の課金ブロックなど）ももちろん失敗する。
-
-## Epic Branch Ruleset
-
-複数ステップ・sub-issue を持つ大規模な改修用の `epic/<name>` ブランチ（[PROJECT_LIFECYCLE.md](../PROJECT_LIFECYCLE.md) の Branch Strategy 参照）にも、パターンマッチで `main-protection` と同じRulesetを適用する：
-
-```
-Name: epic-protection
-Target: epic/*
-Enforcement: Active
-
-Rules:
-☑ Require a pull request before merging
-  └ Required approvals: 0（個人開発）/ 1以上（複数人）
-☑ Require status checks to pass before merging
-  └ Status checks: CI (GitHub Actions)
-☑ Require conversation resolution before merging
-☑ Block force pushes
-☑ Restrict deletions
-```
-
-`epic/<name>` から `main` へのPRには、通常どおり `main-protection` のRulesetがそのまま適用される。
+PR 作成時のエラーなど）ももちろん失敗する。
 
 ## Bypass Actor (Repository Admin)
 
@@ -110,11 +89,8 @@ Rules:
 - `bypass_mode: "pull_request"` — 直接 push は引き続き禁止。PR 経由でのマージ時のみ
   必須チェックをバイパスできる（`"always"` にはしない。`"always"` は lite 版専用の
   設計で、[CI_BRANCH_PROTECTION.md](https://github.com/y-marui/dev-charter/blob/lite/topics/CI_BRANCH_PROTECTION.md)（lite）を参照）
-- 用途は、Private リポジトリの課金ブロック（支払い方法・spending limit の問題で CI が
-  丸ごと失敗するケース。`~/.ai/AI_CONTEXT.md` の GitHub セクションに同様の運用メモあり：
-  課金エラーによる CI 失敗はコード側の問題ではないため無視してよい）に限らず、
-  インフラ障害・flaky なランナーなど、コードの問題ではない理由で必須チェックが
-  ブロックされたままになるケース全般への緊急避難とする
+- 用途は、インフラ障害・flaky なランナー・Actions の障害など、コードの問題ではない理由で
+  必須チェックがブロックされたままになるケースへの緊急避難とする
 - ローカルで `pre-commit run` 等により変更内容を確認済みの場合のみ使う。CI が本当に
   コードの問題で落ちているときの緊急回避には使わない
 - 設定は GitHub の Settings → Rules → Rulesets（または `gh api` で既存 Ruleset 全体を

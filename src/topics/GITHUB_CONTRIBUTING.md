@@ -89,10 +89,6 @@ Small bug fixes and typos can be submitted directly as a PR.
 
 See [README.md](README.md) for setup instructions.
 
-## Code Style
-
-Follow [CODE_STYLE.md](docs/dev-charter/CODE_STYLE.md).
-
 ## Commit Messages
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) format (e.g. `fix: ...`, `feat: ...`).
@@ -180,13 +176,6 @@ AGPL/GPL/LGPL 以外のプロジェクトでは最後の CLA 同意チェック�
 
 AGPL/GPL/LGPL を採用し、将来の再ライセンスの余地を確保したい場合、外部コントリビューターから必要な許諾を事前に取得しておく。本格的な CLA サービスは導入せず、`CONTRIBUTING.md` と PR テンプレートによる **準 CLA 方式**で運用する（上記テンプレートの "Contribution Terms" セクションおよび CLA 同意チェックボックスがこれに該当する）。
 
-### Phased Approach
-
-| フェーズ | 移行トリガー | 運用 |
-|---|---|---|
-| 初期 | — | 準 CLA（CONTRIBUTING + PR 同意）で運用 |
-| 移行 | コントリビュータ 3〜5 人以上 / 継続的な外部 PR / コア機能への影響が増大 | 以降の新規コントリビューションに CLA Assistant 等の正式な CLA サービスを適用。準 CLA 設置後のコントリビュータは再同意不要（許諾は永続的かつ取消不能なため） |
-
-コピーレフトライセンス採用後かつ準 CLA 設置前に行われたコントリビューションがある場合に限り、該当コントリビュータへの個別対応（再同意取得または未同意コードの排除・置換）が必要になる場合がある。
-
-> **注意**: 準 CLA で取得する再ライセンス権は法的に有効だが、同意の証明力は正式 CLA より弱い。プロジェクトが成長し、訴訟リスクが現実的になった段階で正式な CLA サービスへの移行を検討すること。
+本格的な CLA サービスは、コントリビュータが増え継続的な外部 PR が来る段階（目安: 3〜5 人以上）で導入を検討する。
+準 CLA 設置後のコントリビュータは、許諾が永続的かつ取消不能なため再同意は不要。
+準 CLA で取得する再ライセンス権の同意の証明力は、正式 CLA より弱い点に注意する。

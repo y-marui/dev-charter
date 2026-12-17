@@ -1,5 +1,5 @@
 ---
-description: "収益化の方針。課金収益への期待は最小限とし、独自の課金システムは原則禁止とする。プラットフォーム別の方式（App Store は機能を制限しない無料提供とサポート購入のお願い（購入するとメッセージが非表示）、その他は Buy Me a Coffee）、FUNDING.yml、Buy Me a Coffee の実装、収益化計画の記録先（MONETIZATION.md）を定める。収益化を検討・実装するときに読む"
+description: "収益化の方針。課金収益への期待は最小限とし、独自の課金システムは原則禁止とする。プラットフォーム別の方式（App Store は機能を制限しない無料提供とサポート購入のお願い（購入するとメッセージが非表示）、その他は Buy Me a Coffee）、FUNDING.yml、Buy Me a Coffee の実装方針、収益化計画の記録先（MONETIZATION.md）を定める。収益化を検討・実装するときに読む"
 ---
 
 # Monetization Policy
@@ -41,21 +41,9 @@ Swift で開発し、Apple App Store で配布する macOS・iOS アプリには
 
 ### Support Purchase
 
-サポート購入はアプリ内課金とし、次の 3 種類を用意する。
-
-| 購入方式 | 価格 |
-|---|---|
-| 月間サブスクリプション | 基準価格（月額） |
-| 年間サブスクリプション | 基準価格の 10 か月分 |
-| 買い切り | 基準価格の 12 か月分 |
-
-月間サブスクリプションの価格を基準価格とする（月額:年額:買い切り = 1:10:12）。
-
-### Cross-Platform Purchase
-
-- macOS 版と iOS 版は同一購入に含める
-- いずれか一方で購入した利用者は、もう一方でも購入を復元して同じ状態（サポート済み）にする
-- 月間・年間サブスクリプションと買い切りのすべてで、macOS・iOS 間の購入状態を共有する
+サポート購入はアプリ内課金とし、月間サブスクリプション・年間サブスクリプション・買い切りの
+3 種類を用意する。価格は月額を基準に 年額:買い切り = 10:12 か月分とする。macOS 版と iOS 版は
+同一購入に含め、どちらで購入しても、もう一方で購入を復元して同じ状態（サポート済み）にする。
 
 ### App Store Review Notes
 
@@ -84,41 +72,9 @@ buy_me_a_coffee: [USERNAME]
 
 ## Buy Me a Coffee Implementation
 
-### Wording
-
-```
-役に立ったらサポートしてもらえると嬉しいです[コーヒーの絵文字]
-```
-
-`[コーヒーの絵文字]` はプロジェクトの性質に応じた非ユニコード絵文字（SF Symbols / Material Symbols等）に置き換えること。
-
-### Button (Standard)
-
-サイズはデフォルト値を維持し、特別な事情がない限り変更しない。
-
-```html
-<a href="https://www.buymeacoffee.com/y.marui" target="_blank">
-  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
-       alt="Buy Me A Coffee"
-       style="height: 60px !important;width: 217px !important;">
-</a>
-```
-
-### Widget (Optional)
-
-ページに常駐させる場合に使用可。
-
-```html
-<script data-name="BMC-Widget" data-cfasync="false"
-  src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js"
-  data-id="y.marui"
-  data-description="Support me on Buy me a coffee!"
-  data-message=""
-  data-color="#FF813F"
-  data-position="Right"
-  data-x_margin="18"
-  data-y_margin="18"></script>
-```
+- 文言の例：「役に立ったらサポートしてもらえると嬉しいです」
+- ボタンは Buy Me a Coffee 公式の埋め込みコード（標準ボタンまたはウィジェット）を使い、サイズはデフォルト値を維持する。
+  ユーザー名は各プロジェクトのものに置き換える
 
 ## Monetization Plan Record
 

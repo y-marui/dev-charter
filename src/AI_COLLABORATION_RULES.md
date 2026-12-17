@@ -1,5 +1,5 @@
 ---
-description: "複数の AI ツールを使う開発での協働ルール。採用先で docs/dev-charter/ を直接編集しない規則、憲章の参照手順、Claude Code・Codex・Copilot の標準担当、ローカル LLM への委任条件、Issue の assignee、複数 AI を使うときのレビューと承認の規則を定める。AI に作業を任せる前に読む"
+description: "複数の AI ツールを使う開発での協働ルール。採用先で docs/dev-charter/ を直接編集しない規則、憲章の参照手順、Claude Code・Codex・Copilot の標準担当、ローカル LLM への委任条件、複数 AI を使うときのレビューと承認の規則を定める。AI に作業を任せる前に読む"
 ---
 
 # AI Collaboration Rules
@@ -59,16 +59,6 @@ description: "複数の AI ツールを使う開発での協働ルール。採�
 - 必要最小限のデータだけを渡し、シークレット・認証情報・個人情報を送信しない
 - 出力には根拠となるファイルパス・該当箇所・不確実な点を含めさせ、主担当 AI が実ファイルで検証する
 - 接続失敗・タイムアウト・コンテキスト超過の場合は、主担当 AI が作業を継続する。ローカル LLM を必須依存にしない
-
-## GitHub Operations
-
-Issue を作成する場合は、必ずリポジトリオーナーを `assignee` に設定する。
-
-```
-gh issue create --title "..." --body "..." --assignee @me
-```
-
-> `@me` はトークンのオーナーに解決されるため、ユーザー名のハードコードは不要。
 
 ## Rules for Multi-AI Usage
 

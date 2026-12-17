@@ -122,23 +122,13 @@ awk '
 ' docs/dev-charter/.pre-commit-config.yaml > .pre-commit-config.yaml
 
 # 4. pre-commit フックをインストール
-#    pre-commit ステージ（大半のフック）は core.hooksPath 使用時
-#    （グローバルフックが pre-commit を呼ぶ場合）は個別インストール不要。
-#    commit-msg ステージ（check-conventional-commit）は別途
-#    `pre-commit install --hook-type commit-msg` が要る。ただし
-#    core.hooksPath 設定時は pre-commit がこのインストールを拒否する
-#    （"Cowardly refusing to install hooks with core.hooksPath set"）。
-#    その場合、commit-msg ステージのフックはグローバルフック側
-#    （例: ~/.config/git/hooks/commit-msg）で
-#    `pre-commit run --hook-stage commit-msg --commit-msg-filename "$1"`
-#    を呼ぶよう個人の dotfiles 側に別途実装しない限り機能しない
-#    （本リポジトリのスコープ外）。
-#    pre-push ステージ（check-update-checklist）も同様に
-#    `pre-commit install --hook-type pre-push` が要り、core.hooksPath 設定時は
-#    グローバルフック側の pre-push から `pre-commit run --hook-stage pre-push` を
-#    呼ぶ必要がある。未設定でも CI（check-charter.yml）が同じ判定をする。
+#    core.hooksPath 設定時は pre-commit ステージの個別インストールは不要。
+#    commit-msg（check-conventional-commit）と pre-push（check-update-checklist）の
+#    ステージは、core.hooksPath 設定時は pre-commit がインストールを拒否するため、
+#    グローバルフック側から `pre-commit run --hook-stage <stage>` を呼ぶ必要がある
+#    （個人の dotfiles 側の実装で、本リポジトリのスコープ外）。
 git config core.hooksPath 2>/dev/null \
-  && echo "core.hooksPath が設定されています。pre-commit ステージは手順 5 で確認します。commit-msg ステージは上記コメント参照。" \
+  && echo "core.hooksPath が設定されています。commit-msg・pre-push ステージは上記コメント参照。" \
   || { pre-commit install; pre-commit install --hook-type commit-msg; pre-commit install --hook-type pre-push; }
 
 # 5. 動作確認（core.hooksPath の有無にかかわらず必須）

@@ -17,7 +17,6 @@ dev-charter の各ドキュメントへのインデックス。
 | トピック / キーワード | ファイル |
 |---|---|
 | 変更設計の原則、重複の抽象化は3回目から、TODO管理 | `PRINCIPLES.md` |
-| コードコメントの書き方、スタイルガイド | `CODE_STYLE.md` |
 | 採用先での docs/dev-charter/ 直接編集の禁止、AI 役割分担、複数 AI 連携、ローカル LLM、Ollama | `AI_COLLABORATION_RULES.md` |
 | AI コンテキストの優先順位（タスク > プロジェクト > 憲章 > グローバル） | `AI_CONTEXT_HIERARCHY.md` |
 | CLAUDE.md・AGENTS.md・AI_CONTEXT.md の構成方法 | `AI_TOOL_SETUP.md` |
@@ -29,8 +28,8 @@ dev-charter の各ドキュメントへのインデックス。
 | pre-commit 設定・検証スクリプトの導入手順、lite 版での代替と同梱の 2 本のフック（デフォルトブランチへの直接コミット防止・Conventional Commits 検証）、CI での pre-commit 実行（SECURITY_POLICY の分割ファイル） | `SECURITY_HOOK_SETUP.md` |
 | アプリの対応言語、ローカライズ方針 | `LOCALIZATION_POLICY.md` |
 | 収益化、App Store、GitHub Sponsors、Buy Me a Coffee | `MONETIZATION_POLICY.md` |
-| チーム構成、git ワークフロー、Conventional Commits、ブランチ戦略、epic ブランチ、Draft PR、main の安定性 | `PROJECT_LIFECYCLE.md` |
-| UI デザイン、カラーパレット、ダークモード、アイコン（SF Symbols・Material Symbols） | `UI_GUIDELINES.md` |
+| チーム構成、git ワークフロー、Conventional Commits、ブランチ戦略、Draft PR、main の安定性 | `PROJECT_LIFECYCLE.md` |
+| UI デザイン、カラーパレット、ダークモード | `UI_GUIDELINES.md` |
 | dev-charter の初回導入手順（full版） | `INSTALL_CHECKLIST-full.md` |
 | dev-charter の初回導入手順（lite版） | `INSTALL_CHECKLIST-lite.md` |
 | dev-charter の更新手順（subtree pull 後、full版）、Update-Checklist trailer | `UPDATE_CHECKLIST-full.md` |
@@ -38,11 +37,10 @@ dev-charter の各ドキュメントへのインデックス。
 | dev-charter 更新時の例外ケース（テンプレートリポジトリでの手動更新、仕上げの commit の拒否、更新 PR のマージ方法、docs/dev-charter のみの更新 PR、full版。README の Update の分割ファイル） | `UPDATE_NOTES-full.md` |
 | dev-charter 更新時の例外ケース（テンプレートリポジトリでの手動更新、更新 PR のマージ方法、docs/dev-charter のみの更新 PR、lite版。README の Update の分割ファイル） | `UPDATE_NOTES-lite.md` |
 | GitHub Actions、CI ジョブ設計、ステータスチェック、Branch Protection（full版） | `topics/CI_POLICY-full.md` |
-| Ruleset の設定値、epic ブランチ用 Ruleset、Bypass Actor、必須ステータスチェック（full版の分割ファイル） | `topics/CI_BRANCH_PROTECTION-full.md` |
+| Ruleset の設定値、Bypass Actor、必須ステータスチェック（full版の分割ファイル） | `topics/CI_BRANCH_PROTECTION-full.md` |
 | draft PR での job のスキップ、gate の扱い（full版の分割ファイル） | `topics/CI_DRAFT_PRS-full.md` |
 | Dependabot の version updates、dependabot.yml、対象エコシステム（CI_POLICY の分割ファイル、full・lite 共通） | `topics/CI_DEPENDABOT.md` |
-| CI の経路フィルタ（paths-filter）、docs のみの変更で高コストな job を走らせない設計（full版の分割ファイル） | `topics/CI_PATH_FILTERING.md` |
-| GitHub-hosted runner の課金、ランナー選定、self-hosted runner（full版の分割ファイル） | `topics/CI_RUNNER_BILLING.md` |
+| self-hosted runner（macOS・Linux・Windows）、ランナー変数による runs-on の切り替え、キャッシュ・容量（full版の分割ファイル） | `topics/CI_SELF_HOSTED_RUNNERS.md` |
 | GitHub Actions、CI ジョブ設計、ステータスチェック、Branch Protection（lite版） | `topics/CI_POLICY-lite.md` |
 | lite 専用の Ruleset、Bypass Actor が必要な理由、既存採用先の移行（lite版の分割ファイル） | `topics/CI_BRANCH_PROTECTION-lite.md` |
 | draft PR での job のスキップ、gate の扱い（lite版の分割ファイル） | `topics/CI_DRAFT_PRS-lite.md` |
@@ -65,7 +63,7 @@ dev-charter の各ドキュメントへのインデックス。
 | Alfred ワークフロー（Go）、cmd/+internal/、ユニバーサルバイナリ、lipo、Configuration Builder、native vs Go、リリースプロセス、タグ push、CHANGELOG からのリリースノート生成 | `topics/alfred/ALFRED_DEV_ENV.md` |
 | Alfred Gallery 提出基準、署名・公証、アイコン・キーワード要件、README スタイルガイド、Gallery readiness チェックリスト | `topics/alfred/ALFRED_GALLERY.md` |
 | Swift 開発環境、XcodeGen、SwiftLint、SwiftFormat、App/+Packages/Core/、swift test、CI、プライバシーマニフェスト（`PrivacyInfo.xcprivacy`、理由コード） | `topics/swift/SWIFT_DEV_ENV.md` |
-| Swift の CI、macOS ランナーの課金、SwiftLint コンテナ、MACOS_RUNNER（SWIFT_DEV_ENV の分割ファイル） | `topics/swift/SWIFT_CI.md` |
+| Swift の CI、SwiftLint コンテナ、MACOS_RUNNER（SWIFT_DEV_ENV の分割ファイル） | `topics/swift/SWIFT_CI.md` |
 | Swift のアプリ内言語設定、AppLanguage、resolvedLocale、App Group、`.environment(\.locale)`、AppleLanguages、String Catalog、文言キーの規則 | `topics/swift/SWIFT_LOCALIZATION.md` |
 | String Catalog、Localizable.xcstrings、文言キーの命名、補間キー、キーの改名（SWIFT_LOCALIZATION の分割ファイル） | `topics/swift/SWIFT_STRING_CATALOG.md` |
 | Chrome Extension 開発環境、Manifest V3、esbuild、ESLint、node --test、Chrome/Firefox dual build、リリースプロセス、タグ push、フォント・画像の同梱、外部通信なし、拡張機能の名前（name・short_name・タグライン）、ストア別の name 文字数上限 | `topics/chrome-extension/CHROME_EXTENSION_DEV_ENV.md` |

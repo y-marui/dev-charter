@@ -1,10 +1,10 @@
 ---
-description: "GitHub Actions の CI 設計の規約（lite 版）。ワークフロー・job の命名、全 job を集約する gate job、経路フィルタ、同時実行の取り消し、draft PR の扱い、成果物の保持、Dependabot、lite 専用の Ruleset（Bypass Actor の必要性と既存採用先の移行を含む）と必須ステータスチェックを定める。CI を新設・変更するときに読む"
+description: "GitHub Actions の CI 設計の規約（lite 版）。ワークフロー・job の命名、全 job を集約する gate job、同時実行の取り消し、draft PR の扱い、Dependabot、lite 専用の Ruleset（Bypass Actor の必要性と既存採用先の移行を含む）と必須ステータスチェックを定める。CI を新設・変更するときに読む"
 ---
 
 # CI Policy (lite)
 
-full と共通の内容（job 設計・concurrency・cost optimization 等）を含む。branch
+full と共通の内容（job 設計・concurrency 等）を含む。branch
 protection のみ lite 専用の設定に差し替えている。full 側の詳細は
 [CI_POLICY.md（full）](https://github.com/y-marui/dev-charter/blob/full/topics/CI_POLICY.md)
 を参照。
@@ -54,14 +54,10 @@ protection のみ lite 専用の設定に差し替えている。full 側の詳�
 
 ### `gate` Is a Gate, Not Just a `needs` Aggregation
 
-> **注意（過去の誤り）:** 以前このドキュメントは、集約 job（当時は `build` という名前
-> だった）について「いずれかの job が失敗すると skip され、マージ不可になる」と説明して
-> いたが、これは誤り。GitHub の Ruleset / Branch Protection の `required_status_checks` は、
-> 必須チェックが **`skipped` で完了した場合はブロックしない**（`failure` の場合のみ
-> ブロックする）。集約 job が `needs: [security, lint, test]` のみで暗黙の `if: success()`
-> に依存していると、依存 job が失敗したときに集約 job 自体は `skipped` として完了し、
-> Ruleset 上は「必須チェックを満たした」と扱われて **失敗したままマージできてしまう**。
-> 2026-08 に実際の運用で発覚した。
+GitHub の Ruleset / Branch Protection の `required_status_checks` は、必須チェックが
+**`skipped` で完了した場合はブロックしない**（`failure` の場合のみブロックする）。集約 job が
+`needs: [security, lint, test]` のみで暗黙の `if: success()` に依存していると、依存 job が失敗した
+ときに集約 job 自体が `skipped` になり、**失敗したままマージできてしまう**。
 
 正しい実装は、`gate` を **常に実行するゲート job**（`if: always()`）にし、`needs.*.result`
 を明示的に検査して `failure`/`cancelled` があれば自身を `failure` として終了させる。
@@ -71,7 +67,7 @@ gate:
   name: CI   # ワークフロー自身の name: と同じ値にする
   needs: [security]   # lint/test/build 等があれば追加
   if: always()   # draft でも実行する（下の Draft PRs 参照）
-  runs-on: ubuntu-latest   # ゲートは判定のみなので常に最安ランナーでよい
+  runs-on: ubuntu-latest   # ゲートは判定のみなので軽いランナーでよい
   steps:
     - name: Fail on draft PRs
       if: github.event_name == 'pull_request' && github.event.pull_request.draft
@@ -88,25 +84,16 @@ gate:
         done
 ```
 
-### Cost Optimization (Path Filtering)
+### Self-hosted Runners
 
-`docs/**` や `*.md` のみの変更（例：`git subtree pull` による dev-charter 更新、README
-の修正）で `lint`/`test`/`build` のような高コストな job を持つ場合は、[dorny/paths-filter](https://github.com/dorny/paths-filter)
-で変更内容を判定し job-level の `if:` でスキップする（full 側の
-[CI_POLICY.md（full）の Cost Optimization](https://github.com/y-marui/dev-charter/blob/full/topics/CI_POLICY.md#cost-optimization-path-filtering)
-にテンプレートあり）。`security` job（pre-commit）は安価な上、pre-commit 自身が変更ファイルに
-応じて各フックを自動スキップするため、job 単位でのフィルタは不要。lite 採用先は
-`security` だけの単一job構成が多く、その場合はこの節自体が不要（スキップすべき高コストな
-job が無いため）。
-
-macOS ランナー等、単価の高い job を持つ場合は、full 側の
-[Runner Billing](https://github.com/y-marui/dev-charter/blob/full/topics/CI_POLICY.md#runner-billing)
-（macOS は Linux の実質約 10 倍、job ごとに分単位で切り上げ）に従う。
+private リポジトリで self-hosted runner を使う場合は、full 側の
+[CI_SELF_HOSTED_RUNNERS.md](https://github.com/y-marui/dev-charter/blob/full/topics/CI_SELF_HOSTED_RUNNERS.md)
+に従う。
 
 ### Concurrency (Cancel Superseded Runs)
 
 同じブランチ/PRに素早く連続でpushすると、古いrunが完走するまで新しいrunと並行して
-走り続け、Actions分・実時間を無駄に消費する。ワークフローのトップレベルに以下を追加し、
+走り続け、runnerと実時間を無駄に占有する。ワークフローのトップレベルに以下を追加し、
 同一ワークフロー・同一refで新しいrunが始まったら古いrunを自動キャンセルする：
 
 ```yaml
@@ -122,13 +109,6 @@ concurrency:
 ### Draft PRs
 
 draft PR での job のスキップと gate の扱い。本文は [CI_DRAFT_PRS.md](CI_DRAFT_PRS.md) に分離した。
-
-### Artifact Retention
-
-| 対象 | 保持期間（目安） |
-|---|---|
-| PR | 短期（例：7日） |
-| main | 長期（例：30日） |
 
 ## Dependabot
 
