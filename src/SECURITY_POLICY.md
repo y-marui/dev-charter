@@ -18,23 +18,10 @@ description: "開発者側のセキュリティ対策の規約。二層構成（
 開発者個人のマシン上の**全リポジトリに自動適用**される安全網。
 チームメンバー全員が持つ前提ではない。
 
-`~/.config/git/hooks/pre-commit` が行うチェック：
-
-| # | チェック内容 | 失敗時の動作 |
-|---|---|---|
-| 1 | 他人管理リポジトリはスキップ（`hooks.skip-policy-check = true`） | 全チェックをスキップ |
-| 2 | `user.name` / `user.email` が `anonymous` のまま | コミットをブロック |
-| 3 | `.env` ファイルがステージされている（`.env.example` 等は許可） | コミットをブロック |
-| 4 | SSH 秘密鍵ヘッダー（PEM 形式の秘密鍵ブロック）を検知 | コミットをブロック |
-| 5 | `.pre-commit-config.yaml` が存在しない | コミットをブロック |
-| 6 | `.pre-commit-config.yaml` に必須セキュリティフックが揃っていない | コミットをブロック |
-| 7 | `pre-commit install` が未実行（`.git/hooks/pre-commit` に pre-commit が含まれない）かつ `core.hooksPath` が未設定 | コミットをブロック |
-
-他人管理リポジトリでスキップする場合：
-
-```sh
-git config hooks.skip-policy-check true
-```
+`~/.config/git/hooks/pre-commit` は、`user.name`/`user.email` が `anonymous` のままのコミット、
+`.env` や SSH 秘密鍵のステージ、`.pre-commit-config.yaml` の欠如・必須フックの不足、
+`pre-commit install` の未実行をブロックする。他人管理リポジトリでは
+`git config hooks.skip-policy-check true` でスキップできる。
 
 ### Layer 2: Per-Repo Pre-commit Hooks (team-enforced, runs in CI)
 
@@ -45,36 +32,16 @@ git config hooks.skip-policy-check true
 
 ## Automated Enforcement Policy
 
-以下はフックによって**自動的にブロック**される。
+各フックがブロックする内容は、下の「Configuration Files」の表を正とする。そのほか、次は
+層1または層2のフックで自動的にブロックされる。
 
-| 違反 | 強制層 | 理由 |
-|---|---|---|
-| `anonymous` のままコミット | 層1 | コミット帰属の担保 |
-| `.env` ファイルのコミット | 層1 + 層2 | リポジトリ履歴への漏洩防止 |
-| SSH 秘密鍵・クラウドトークンのコミット | 層1 + 層2（gitleaks） | 認証情報の漏洩防止 |
-| ローカル絶対パスのハードコード | 層2 | 環境依存コードの防止 |
-| 500 KB を超えるファイル | 層2 | リポジトリの肥大化防止 |
-| Markdown の H2〜H6 に日本語を使用 | 層2 | セクションヘッダ言語の統一 |
-| ローカル `../dev-charter` チェックアウトより古い dev-charter のままコミット | 層2 | dev-charter 追従漏れの防止 |
-| `.github/workflows/dev-charter-check.yml` が README の CI テンプレートと不一致のままコミット | 層2 | 採用先 CI 設定の追従漏れの防止 |
-| `docs/dev-charter/` 配下の直接編集（`git subtree pull` 以外の変更） | 層2（ローカルのみ。CI の `pre-commit run --all-files` はステージ済み差分が空になるため未対応） | INSTALL_CHECKLIST.md の遵守 |
-| `<name>-jp.<ext>` / `<name>.<ext>` ペアの片側のみ更新 | 層2（ローカルのみ。理由は上記と同様） | LANGUAGE_POLICY.md の日英同時更新ルールの遵守 |
-| `LICENSE` ファイルの欠如 | 層2 | LEGAL_POLICY.md の遵守（ライセンスなし公開の防止） |
-| `.env.example`/`.env.sample`/`.env.template` があるのに `.gitignore` が `.env` を無視していない | 層2 | `.env` 誤コミットの一次防御 |
-| コミットメッセージが Conventional Commits 形式でない | 層2（commit-msg ステージ。`core.hooksPath` 使用時は個人の dotfiles 側の追加対応が無い限り機能しない） | PROJECT_LIFECYCLE.md の遵守 |
-| 日英ペアドキュメントの冒頭宣言・末尾フッターの欠如 | 層2 | LANGUAGE_POLICY.md の遵守 |
-| `AI_CONTEXT.md` があるのに `CLAUDE.md`/`AGENTS.md`/`.github/copilot-instructions.md` がそれを参照していない | 層2 | AI_TOOL_SETUP.md の遵守 |
-| `pyproject.toml` があるのに `requirements.txt` が存在する、または `uv.lock` が無い | 層2 | topics/python/PYTHON_DEV_ENV.md の遵守 |
-| `LICENSE`/`.github/FUNDING.yml`/`README` にプレースホルダ（`[YEAR]` 等）が残っている | 層2（テンプレートリポジトリ自体は対象外） | topics/PROJECT_README_GUIDELINES.md の遵守 |
-| デフォルトブランチ（`main`/`master`）へ直接コミット | 層2（CI 上ではスキップ。detached HEAD/PR ref でブランチ名を持たないため） | サーバ側 Ruleset は push のみ止めるため、コミット時点で検知する（topics/CI_POLICY.md「Branch Protection (Ruleset)」参照） |
+- `.env` ファイルのコミット（層1 + 層2）。`.env` は絶対にコミットせず、ダミー値のみの `.env.example` をコミットする
+- SSH 秘密鍵・クラウドトークンのコミット（層1 + 層2、gitleaks）
+- ローカル絶対パスのハードコード、500 KB を超えるファイル（層2）
+- Markdown の H2〜H6 への日本語の使用（層2）
 
-`.env` の正しい扱い方：`.env` は絶対にコミットしない。ダミー値のみを含む `.env.example` をコミットする。
-
-```sh
-# .env.example  — コミットしてよい（実際の値は含めない）
-DATABASE_URL=postgres://user:password@localhost:5432/mydb
-API_KEY=your-api-key-here
-```
+層2のうち `docs/dev-charter/` の直接編集と日英ペアの片側のみの更新の検出は、ローカルのみで動作する
+（CI の `pre-commit run --all-files` はステージ済み差分が空になるため）。
 
 ---
 

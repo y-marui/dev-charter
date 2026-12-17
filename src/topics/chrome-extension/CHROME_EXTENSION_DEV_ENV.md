@@ -135,15 +135,12 @@ node --test test/unit/*.test.js
 
 ## CI Integration
 
-`CI_POLICY.md` の job 構成に従う。`changes` job（`dorny/paths-filter`）で
-`docs/**`・`*.md` 等を除外し、ドキュメントのみの変更では `lint`/`test`/`build`
-を skip する。
+`CI_POLICY.md` の job 構成に従う。
 
 ```yaml
 lint:
   name: Lint
-  needs: changes
-  if: needs.changes.outputs.code == 'true'
+  if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
   steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-node@v7
@@ -154,8 +151,7 @@ lint:
 
 test:
   name: Test
-  needs: changes
-  if: needs.changes.outputs.code == 'true'
+  if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
   steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-node@v7
@@ -166,8 +162,8 @@ test:
 
 build:
   name: Build
-  needs: [changes, security, lint, test]
-  if: needs.changes.outputs.code == 'true'
+  needs: [security, lint, test]
+  if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
   steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-node@v7
@@ -189,8 +185,7 @@ build:
   `npm run build` を実行し、SHA-256 チェックサムを添えて GitHub Release を
   作成する。リリースノートは GitHub の自動生成（`--generate-notes`）でよい
 - build provenance の attestation は必須ではないオプション拡張とする
-- **ローカルフォールバック**: Actions が実行できない場合（billing・spending
-  limit の問題等）に備え、同じビルド・チェックサム・GitHub Release 作成の
+- **ローカルフォールバック**: Actions が実行できない場合に備え、同じビルド・チェックサム・GitHub Release 作成の
   手順を `scripts/release.sh`（`make release` で呼び出す）としてローカルからも
   実行できるようにする。タグの push・Release 作成それぞれの実行前にユーザーへ
   確認する

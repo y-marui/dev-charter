@@ -1,50 +1,19 @@
 ---
-description: "private リポジトリでの GitHub-hosted runner の課金（分単位切り上げ、OS ごとの単価差）と、それを踏まえたランナー選定・self-hosted の使い分け・課金ブロック時の扱いを定める。CI_POLICY.md の分割ファイルで、runs-on やランナー変数を決めるときに読む"
+description: "private リポジトリで self-hosted runner（macOS・Linux・Windows）を使うときの条件を定める。リポジトリ変数による runs-on の切り替え、OS ごとの注意、キャッシュ・容量・並列度、timeout-minutes を扱う。CI_POLICY.md の分割ファイルで、runs-on やランナー変数を決めるときに読む"
 ---
 
-# Runner Billing
+# Self-hosted Runners
 
-> CI Policy（[CI_POLICY.md](CI_POLICY.md)）の「Runner Billing」節を分離したファイル。
+> CI Policy（[CI_POLICY.md](CI_POLICY.md)）の「Self-hosted Runners」節を分離したファイル。
 
-private リポジトリでは、GitHub-hosted runner の実行時間が課金対象になり、**各 job の実行時間は
-分単位に切り上げられる**。単価は OS で大きく異なる。現行の公式ドキュメント
-（[Actions minute multipliers / runner pricing](https://docs.github.com/en/billing/reference/actions-minute-multipliers)、
-確認日 2026-10-01）は倍率ではなく分単価で示しており、Linux 標準ランナーが約 $0.006/分、
-macOS が約 $0.062/分で、macOS は実質 **約 10 倍**になる。単価は変わりうるため、設計判断の
-たびに公式ページで確認する。public リポジトリの標準ランナーと self-hosted runner は無料。
-
-job の実行時間が短くても、macOS では切り上げの影響が大きい。ある Swift アプリのテンプレートでの
-実測では、Lint（13 秒）が macOS では 1 分分（Linux 換算 10 分）として課金されていた。
-Actions UI の実行時間だけを見ると、この差は見えない。
-
-**macOS ランナーの利用を最小化する指針：**
-
-- **Linux で動く job は Linux で動かす。** SwiftLint は公式コンテナ（`ghcr.io/realm/swiftlint`）
-  を使えば Linux で動く。移す前に、Linux と macOS で同じ結果（検査ファイル数・違反数）になる
-  ことを確認する。コンテナの entrypoint は `swiftlint` なので、`docker run ... image
-  swiftlint --strict` のようにコマンド名を重ねない（`image --strict` と書く）
-- **macOS の job は、安価な job が通ってから始める。** macOS の job の `needs` に
-  `security` と `lint`（Linux）を含め、失敗する PR で macOS を起動しない
-- **macOS の job は 1 本にまとめてよい。** 各 job の切り上げと起動・checkout の重複を避けるため、
-  Swift/Xcode では `test` と `build` を 1 つの job（`name: Build & Test`）にまとめてよい
-  （標準の job 名 `Test`・`Build` の例外）。効果はリポジトリによって 0〜1 分で、最大の削減は
-  Lint を Linux へ移すこと。Ruleset に登録するのは `gate`（ワークフローの `name`）だけなので、
-  この統合で Ruleset の変更は不要
-- **PR ごとの macOS 実行をやめる（`workflow_dispatch` のみ、マージ時のみ等）ことは標準にしない。**
-  `gate` を必須チェックにしている場合、macOS を PR で走らせないとビルド破損を PR の時点で検知
-  できない。許容する場合は、リスクと復旧手順を記録した上で、リポジトリ単位で判断する
-- **ドキュメントのみ・dev-charter 配布ファイルのみの変更では macOS を起動しない**
-  （[Cost Optimization (Path Filtering)](CI_PATH_FILTERING.md) 参照）
-
-**self-hosted macOS runner（任意）：** 自前の Mac を runner にすると、macOS の job は課金されない。
+**self-hosted macOS runner（任意）：** 自前の Mac を runner にできる。
 Docker コンテナの中で macOS は動かないため、Mac にネイティブで runner を導入する
 （Linux 用の Docker runner とは別物）。導入する場合の条件：
 
 - **private リポジトリだけに登録する。** public では fork の PR が runner 上で任意のコードを実行できる
 - **新規の private リポジトリを作るたびに、リポジトリ変数を設定する**
   （`gh variable set MACOS_RUNNER --body <ラベル> -R <owner>/<repo>`）。設定漏れは
-  GitHub-hosted の macOS で課金され続け、CI の動作確認では気づきにくい
-  （実例: 設定漏れの 1 リポジトリだけが macOS 課金の大半を占めた）。
+  GitHub-hosted で動き続け、CI の動作確認では気づきにくい。
   public リポジトリには設定しない
 - `runs-on` はリポジトリ変数で切り替える。変数を設定しなければ GitHub-hosted に戻る。
   fork の PR は常に GitHub-hosted にする：
@@ -72,15 +41,10 @@ Docker コンテナの中で macOS は動かないため、Mac にネイティ�
   その Mac のすべての runner（依存を使う側のすべてのリポジトリ）から使える。
   デプロイキーを hosted には渡さないため、**この依存を持つリポジトリは self-hosted 専用**になる
   （hosted に戻すには、デプロイキーを Secrets に置いて ssh-agent で解決する別の設定が要る）
-- 複数のリポジトリが同時にビルドすると、1 台の Mac の負荷が上がり、各 job が遅くなる
-  （課金は発生しない）。更新 PR を複数のアプリに一斉にマージするときに起きやすい
-- 課金ブロック中は Linux の job も起動しないため、self-hosted は課金ブロックの恒久対策にならない
-  （[Bypass Actor](CI_BRANCH_PROTECTION.md#bypass-actor-repository-admin) 参照）
+- 複数のリポジトリが同時にビルドすると、1 台の Mac の負荷が上がり、各 job が遅くなる。更新 PR を複数のアプリに一斉にマージするときに起きやすい
 
-**self-hosted Linux runner（任意）：** private リポジトリの Linux job（`security`・`changes`・`lint`・
-`gate` 等）は、各 job が分単位に切り上げられるため、リポジトリと PR が増えると無料枠
-（GitHub Pro は月 3,000 分）を超える。自前の PC（Docker）に runner を置いて逃がせる。
-macOS 版と同じ条件に加えて、次を守る：
+**self-hosted Linux runner（任意）：** private リポジトリの Linux job（`security`・`lint`・`gate` 等）は、
+自前の PC（Docker）に置いた runner で動かせる。macOS 版と同じ条件に加えて、次を守る：
 
 - 変数名は `LINUX_RUNNER`（値は runner のラベル）。**private リポジトリだけ**に設定し、public には設定しない：
 
@@ -98,9 +62,8 @@ macOS 版と同じ条件に加えて、次を守る：
   self-hosted に載せず、hosted のままにする
 - runner が止まると job は待機のままになり、hosted には自動で落ちない（必須チェックが pending のままに
   なる。待機は最長 24 時間で、`timeout-minutes` は開始後の実行時間にしか効かない）。その場合は変数を
-  外す。実行中に固まった job が runner を占有し続けないよう、また hosted でも固まった job に分単位の
-  課金を続けさせないよう、中断しても問題ない job（`changes`・`gate`・`security`・`lint`・`build`・`test`
-  等）には runner の種類を問わず `timeout-minutes` を付ける。目安は、`changes`・`gate` が 5、
+  外す。実行中に固まった job が runner を占有し続けないよう、中断しても問題ない job（`gate`・`security`・`lint`・`build`・`test`
+  等）には runner の種類を問わず `timeout-minutes` を付ける。目安は、`gate` が 5、
   `security`・`lint` が 10、`build`・`test` が 30（実測の最長の 3〜5 倍を上限に調整する）。
   途中で止めると中途半端な状態が残る release・publish 系の job には付けない。
   再利用ワークフローを呼ぶ job（`uses:`）には job 単位の `timeout-minutes` を付けられないため、
@@ -160,9 +123,8 @@ macOS 版と同じ条件に加えて、次を守る：
   では、オフラインは通常の状態。待機が長いときは、起動の仕組みが動いているかを確認する
 
 **self-hosted Windows runner（任意）：** .NET の WinForms/WPF のように Windows でしかビルドできないスタック
-（`net8.0-windows` 等）は、`lint`・`build` が Windows job になる。Linux runner に載せられないため、
-課金ブロックや無料枠の超過の影響を受け続ける。自前の Windows PC にネイティブの runner を置いて逃がせる。
-Linux 版と同じ条件に加えて、次を守る：
+（`net8.0-windows` 等）は、`lint`・`build` が Windows job になり、Linux runner に載せられない。
+自前の Windows PC にネイティブの runner を置ける。Linux 版と同じ条件に加えて、次を守る：
 
 - 変数名は `WINDOWS_RUNNER`（値は runner のラベル）。**private リポジトリだけ**に設定し、public には設定しない。
   式は `LINUX_RUNNER` と同じ形にする：
@@ -188,5 +150,5 @@ Linux 版と同じ条件に加えて、次を守る：
 - release job（タグの push で GitHub Releases に添付する）が `gh` を使う場合は、`gh` もシステム全体の PATH に入れる
 - `git` と `dotnet`（SDK）は、システム全体の PATH に入れておく（サービスが見られるように、
   ユーザー単位ではなくマシン単位でインストールする）
-- 課金ブロック中は hosted の Linux job も起動しない。self-hosted で逃がすには、Linux と Windows の
-  **両方**の job を self-hosted に載せる。片方だけでは、`gate` が失敗したままになる
+- Linux と Windows の job を self-hosted に載せるときは、**両方**を載せる。片方だけでは、
+  もう片方の job が hosted で動き続ける

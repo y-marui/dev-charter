@@ -156,7 +156,7 @@ WiX による MSI インストーラ、WiX のライセンス、リリース手�
   「不明なオプション」になる）
 - Visual Studio のテストエクスプローラーは、xUnit v3 の環境で固まる事例が報告されている。`dotnet test`
   で通ることを正とする
-- テストは CI の `build` job で、ビルドと同じ Windows job にまとめて実行する（job ごとの切り上げ課金を避ける）
+- テストは CI の `build` job で、ビルドと同じ Windows job にまとめて実行する
 - UI・実機（カメラ等）のテストは自動化せず、手動で確認する。手順は `DEVELOPING.md` に残す
 
 ## Dependency Policy

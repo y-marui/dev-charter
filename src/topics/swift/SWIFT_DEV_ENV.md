@@ -16,7 +16,7 @@ macOS/iOS 向け SwiftUI アプリ（クローズドプロジェクト前提）�
 
 - Xcode 自体のバージョンは固定しない。CI は `macos-latest` に同梱された Xcode を使う。
   self-hosted runner を使う場合は、hosted の既定の Xcode に合わせて、runner 側で `DEVELOPER_DIR`
-  により固定する（[Runner Billing](https://github.com/y-marui/dev-charter/blob/full/topics/CI_POLICY.md#runner-billing) 参照）
+  により固定する（[Self-hosted Runners](https://github.com/y-marui/dev-charter/blob/full/topics/CI_SELF_HOSTED_RUNNERS.md) 参照）
 - Deployment Target は別ファイルで固定せず、`project.yml`（XcodeGen）の
   `options.deploymentTarget` を単一の情報源とする
 - Swift 言語バージョンは対象ごとに管理場所が異なる：
@@ -120,7 +120,7 @@ swift test --package-path Packages/Core
 
 ## CI Integration
 
-macOS ランナーの課金を抑える CI の構成。本文は [SWIFT_CI.md](SWIFT_CI.md) に分離した。
+Swift の CI の構成。本文は [SWIFT_CI.md](SWIFT_CI.md) に分離した。
 
 ## Privacy Manifest
 

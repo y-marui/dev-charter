@@ -28,7 +28,6 @@ gh api --method PUT repos/{owner}/{repo}/actions/permissions/selected-actions \
   "github_owned_allowed": true,
   "verified_allowed": false,
   "patterns_allowed": [
-    "dorny/paths-filter@v4*",
     "pre-commit/action@v3*",
     "astral-sh/setup-uv@v10*",
     "y-marui/dev-charter/.github/workflows/check-charter.yml@main"
@@ -38,7 +37,7 @@ EOF
 ```
 
 `patterns_allowed` の内容はリポジトリごとに異なる。全ワークフローファイルの `uses:` 行から
-`actions/*` 以外（`dorny/paths-filter`・`pre-commit/action`・`astral-sh/setup-uv`・
+`actions/*` 以外（`pre-commit/action`・`astral-sh/setup-uv`・
 `softprops/action-gh-release`・`y-marui/dev-charter` の reusable workflow など、実際に
 使っているものだけ）を集めて列挙する。
 

@@ -178,8 +178,7 @@ build:
 - コード署名・notarization・build provenance の attestation は、Apple
   Developer 証明書等のシークレットを用意したプロジェクトのみ有効化する
   オプション拡張であり、必須ではない
-- **ローカルフォールバック**: Actions が実行できない場合（billing・spending
-  limit の問題等）に備え、同じビルド・チェックサム・GitHub Release 作成の
+- **ローカルフォールバック**: Actions が実行できない場合に備え、同じビルド・チェックサム・GitHub Release 作成の
   手順を `scripts/release.sh`（`make release` で呼び出す）としてローカルからも
   実行できるようにする。タグの push・Release 作成それぞれの実行前にユーザーへ
   確認する（署名・notarization は `CODESIGN_IDENTITY` 等が未設定ならスキップし、
